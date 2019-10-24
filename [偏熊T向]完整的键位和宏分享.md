@@ -14,7 +14,7 @@
 ```
 
 3. '激怒'天赋获取的能量/怒气略有延迟，导致不能立刻变熊冲锋
-4. '狼头之盔'变熊，会[del]错误地[/del]额外获得5点怒气，一共10点。配合'激怒'天赋一共是20点。这样的话，'狼头之盔'在三大会表现得非常亮眼。
+4. '狼头之盔'变熊，会<s>错误地</s>额外获得5点怒气，一共10点。配合'激怒'天赋一共是20点。这样的话，'狼头之盔'在三大会表现得非常亮眼。
 
 '激怒'配合'狼头之盔'人变熊
 先显示5点(来自狼头之盔)，然后又跳成20点。狼头+5，激怒+10，应该变熊后15怒
@@ -26,7 +26,7 @@
 5. '自然武器'提供的伤害加成会在给自己激活后变为白字。但这个仅是个显示bug，白字数值与天赋加成后的绿字一致。
 6. 装备提供的命中bug，<url src=https://us.forums.blizzard.com/en/wow/t/buff-cap-and-hidden-auras/297178/2>蓝贴已经解释了bug形成的原因</url>。
 这里摘录一段蓝贴：
-[quote]Set bonuses that have the same benefit as item effects are actually overwriting the identical item effect, but only if the set bonus is gained after the matching item is equipped. An example is the Wyrmhide Spaulders, and the Devilsaur Armor Set bonus, which each have an incredible +2% chance to hit. If you equip both pieces of Devilsaur Armor, and then equip the Wyrmhide Spaulders, everything works fine. On the other hand, if you were already wearing the Wyrmhide Spaulders, and then equip the Devilsaur Armor, its set bonus will overwrite the Wyrmhide shoulders bonus. At that point the 2% hit bonus from the Spaulders is gone, and even unequipping the Devilsaur Armor won’t give it back. Only un-equipping and re-equipping the Wyrmhide Spaulders will fix the issue. We think this is actually the source of the +hit bonus issues, and we’re also working on a hotfix for this issue.[/quote]
+> Set bonuses that have the same benefit as item effects are actually overwriting the identical item effect, but only if the set bonus is gained after the matching item is equipped. An example is the Wyrmhide Spaulders, and the Devilsaur Armor Set bonus, which each have an incredible +2% chance to hit. If you equip both pieces of Devilsaur Armor, and then equip the Wyrmhide Spaulders, everything works fine. On the other hand, if you were already wearing the Wyrmhide Spaulders, and then equip the Devilsaur Armor, its set bonus will overwrite the Wyrmhide shoulders bonus. At that point the 2% hit bonus from the Spaulders is gone, and even unequipping the Devilsaur Armor won’t give it back. Only un-equipping and re-equipping the Wyrmhide Spaulders will fix the issue. We think this is actually the source of the +hit bonus issues, and we’re also working on a hotfix for this issue.
 
 目前的解决方法是：每次切换地图，在起buff前，脱下然后再穿上所有提供命中的装备。如果你有魔暴龙套，记得先穿魔暴龙，再穿其他命中装。
 ```
@@ -249,6 +249,7 @@
 
 ### Key R 非熊形态回春/熊形态狂怒、狂暴回复
 <details><summary>(Rejuvenation，所以放R)</summary>
+
 ```
 #showtooltip
 /cancelform [noform:1]
@@ -257,13 +258,15 @@
 /cast [@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][]回春术
 ```
 
-熊：狂怒。这样设计主要是防止误触。[del]T需要的是怒气，不是血！[/del]
-这个宏其实可以拆开。因为宏的格子不够了，就强行混编了[s:ac:中枪]
+熊：狂怒。这样设计主要是防止误触。<s>T需要的是怒气，不是血！</s>
+
+这个宏其实可以拆开。因为宏的格子不够，就强行混编了
 </details>
 
-### Key F 保命/观察 [color=deeppink]* 10/16更新[/color]
+### Key F 保命技能/观察
 <details>
 人：战斗树皮/非战斗观察
+
 ```
 #showtooltip
 /target [@mouseover,help,nocombat]
@@ -286,18 +289,21 @@
 
 猫：畏缩。
 </details>
+
 ### Key T 饰品/武器
 <details><summary>Trinket，所以放T</summary>
+
 ```
 #showtooltip
 /use [mod]16;14
 ```
-一阶段也没什么主动饰品，可以把惩戒器编进来
 13=上饰品；14=下饰品；16=主手武器
 </details>
-### Key G 打断/控制/交易 [color=deeppink]* 10/16更新[/color]
+
+### Key G 缠绕根须/自然之握/交易/熊：地精工兵炸药/猫：急奔
 <details>
 人：缠绕根须/自然之握/交易
+
 ```
 #showtooltip [mod]自然之握;纠缠根须
 /cancelform
@@ -319,8 +325,11 @@
 
 猫：急奔
 </details>
-### Key H 影遁吃喝
-<details>
+
+### 吃喝/旅行/变身相关
+<details><summary>从这里开始的按键放在其他动作条</summary>
+
+#### Key H 影遁吃喝
 ```
 #showtooltip
 /cancelform
@@ -328,10 +337,8 @@
 /cast [nomod]影遁
 ```
 默认只喝水，需要食物buff的shift+H，然后再按一次H可以实现隐身吃喝
-</details>
-### 变身旅行相关
-<details>
-**Key Z 下马，变回人型，混合了影遁**
+
+#### Key Z 下马/变回人型/影遁
 ```
 #showtooltip
 /dismount
@@ -339,7 +346,7 @@
 /cast [mod:shift]影遁
 ```
 
-**M3 变猫变熊**
+#### M3 变猫变熊
 (M3是按下鼠标滚轮)
 方便变猫版，主要练级用。直接按变猫；shift按变猫急奔；alt按变熊。
 ```
@@ -363,63 +370,17 @@
 /cast [mod:shift]急奔
 /cast [mod:ctrl]潜行
 ```
-
 骗能量，解控都很好用
-**可以保留兽群领袖buff**
-感谢[@蜡烛大王]的<url src=/read.php?tid=18617429>分享</url>
 
-**M5 旅行**
+#### M5 旅行
 (M5是鼠标前进键)
 ```
 #showtooltip
 /cancelform
 /cast [mod:shift,noswimming]XXXX缰绳; [mod:alt,noswimming]达图尔的变形魔棒; [swimming]水栖形态;旅行形态
 ```
-</details>
-### 其他杂项
-<details>
-**乖巧讨水** [color=deeppink]* 10/16更新[/color]
-```
-/run local n,s,l=UnitName("target"),GetItemInfo(8079);if IsModifierKeyDown()then s="愿艾露恩与你同在！" else s=string.format("伟大的法师%s, 请给一点%s喝吧，谢谢！",n,l)end SendChatMessage(s,"whisper",nil,n)
-/stopmacro [mod]
-/e 正静静地看着%t
-```
-10/16更新:优化结构，增加感谢语。按mod键表达感谢！更新为魔法晶水
 
-**沙雕讨水**
-```
-/run local n=UnitName("target");SendChatMessage(string.format("伟大的法师%s, 请给一点[魔法矿泉水]喝吧，给您跳支舞！",n ),"whisper",nil,n)
-/use 达图尔的变形魔棒
-/dance
-```
-
-**OOM**
-```
-#showtooltip
-/run local c=string.format("%d", UnitPower("player")/UnitPowerMax("player")*100) SendChatMessage(c.."% 的法力剩余，需要回蓝！", "PARTY",nil, 1)
-/oom
-```
-
-**炉石** [color=deeppink]* 10/16更新[/color]
-```
-#showtooltip
-/use [btn:1]炉石; [btn:2]传送：月光林地
-```
-
-**搜索稀有怪** [color=deeppink]* 10/22更新[/color]
-```
-/cleartarget
-/tar 游荡的基尔罗格之眼
-/tar 杰德
-/cleartarget [dead]
-/stopmacro [noexists]
-/run if GetRaidTargetIndex("target")~=4 then SetRaidTarget("target",4)end
-/p 搜索到>>%t<< 标记为{三角}
-```
-点评：最近打完美贡品催生了这个宏，然后跟之前的卡杰德整合在一起
-</details>
-### 独家抢怪/锁人宏
-<details><summary>回复过百奖励，全网首发</summary>
+#### Key Y 独家抢怪/锁人宏
 **简易版**
 ```
 /cleartarget
@@ -431,13 +392,14 @@
 怪的名字可以只输入前几个字，比如'血色'。所有以'血色'开头的怪都可以选到。
 
 **进阶版版**
+
 适合有一定wow lua基础的朋友，需要编辑两个宏：
 1. 确定目标。仅限非战斗使用。
-这里我放置在右侧右边动作栏6号位置，可以根据实际情况修改。动作条的名称请参见<url src=/read.php?tid=1858624>《考格威尔(Cogwheel's)宏命令完全指南》</url>
+这里我放置在右侧右边动作栏6号位置，可以根据实际情况修改。动作条的名称请参见[《考格威尔(Cogwheel's)宏命令完全指南》](https://bbs.nga.cn/read.php?tid=1858624)
+
 ```
 /run EditMacro("锁",_,_,format("/click [mod]ElvUI_Bar4Button7\n/stopmacro [mod]\n/cleartarget\n/tar %s\n/cleartarget [dead]\n/stopmacro [noexists]\n/run if GetRaidTargetIndex(\"target\")~=4 then SetRaidTarget(\"target\",4)end",UnitName("target")or ""),1,1)
 ```
-(几经修改，终于挤进255字符)
 
 2. 锁定，名称“锁”。
 ```
@@ -454,12 +416,60 @@
 凭借这个宏，我曾经在跟一位ms两人在大概3-4个小队的人群中连续抢到赤脊山暗影宝珠的任务怪。
 </details>
 
+
+### 其他杂项：讨水/OOM/炉石/卡稀有(杰德)
+<details><summary>这些可以不绑定快捷键</summary>
+
+#### 乖巧讨水
+```
+/run local n,s,l=UnitName("target"),GetItemInfo(8079);if IsModifierKeyDown()then s="愿艾露恩与你同在！" else s=string.format("伟大的法师%s, 请给一点%s喝吧，谢谢！",n,l)end SendChatMessage(s,"whisper",nil,n)
+/stopmacro [mod]
+/e 正静静地看着%t
+```
+10/16更新:优化结构，增加感谢语。按mod键表达感谢！更新为魔法晶水
+
+
+#### OOM
+```
+#showtooltip
+/run local c=string.format("%d", UnitPower("player")/UnitPowerMax("player")*100) SendChatMessage(c.."% 的法力剩余，需要回蓝！", "PARTY",nil, 1)
+/oom
+```
+
+#### 炉石/月光林地
+```
+#showtooltip
+/use [btn:1]炉石; [btn:2]传送：月光林地
+```
+
+#### 搜索稀有怪
+```
+/cleartarget
+/tar 游荡的基尔罗格之眼
+/tar 杰德
+/cleartarget [dead]
+/stopmacro [noexists]
+/run if GetRaidTargetIndex("target")~=4 then SetRaidTarget("target",4)end
+/p 搜索到>>%t<< 标记为{三角}
+```
+点评：最近打完美贡品催生了这个宏，然后跟之前的卡杰德整合在一起
+</details>
+
 最后想说的是，宏是个非常个性化的东西。每个人找到自己的习惯就好，所以如果小伙伴有什么需求，欢迎留言。我会尽力帮忙的
 
-=================
+
+***
+
 9/24 更新：解决了变身丢失兽群领袖光环的问题，增加了Key1的说明
+
 9/26 更新：调整优化了多个宏，具体看帖子内标注
+
 9/28 更新：BUG清单和穿脱装备宏
+
 9/29 更新：解决变猫丢AP问题
+
 9/30 更新：过百奖励锁人宏。调整部分文字错误。
+
 10/16更新：经过几个团本磨合之后更新了几个宏，包括下马，取消拯救等。更好地适应60级需求。
+
+10/24更新：从nga搬迁至github，全文修订了一遍。
