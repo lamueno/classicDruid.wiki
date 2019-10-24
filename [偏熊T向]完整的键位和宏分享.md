@@ -79,7 +79,7 @@
 再加上鼠标M3，M5
 </details>
 
-### Key 1 buff和远程
+### Key 1 buff和远程：野性印记/荆棘术/精灵之火/精灵之火（野性）/清晰预兆
 <details>
 
 ```
@@ -90,42 +90,20 @@
 
 **说明：**
 
-人型：
-[table]
-[tr]
-[td][/td]
-[td]鼠标指向友善目标[/td]
-[td]选中敌对目标[/td][/tr]
-[tr]
-[td]默认[/td]
-[td]爪子/鼠标右键：清晰预兆[/td]
-[td]精灵之火[/td][/tr]
-[tr]
-[td]mod键[/td]
-[td]荆棘术[/td]
-[td]月火术[/td][/tr]
-[/table]
+| 人型：  | 鼠标指向友善目标     | 选中敌对目标 |
+|------|--------------|--------|
+| 默认   | 爪子/鼠标右键：清晰预兆 | 精灵之火   |
+| mod键 | 荆棘术          | 月火术    |
 
-变形状态下：
-[table]
-[tr]
-[td][/td]
-[td]非战斗，鼠标指向友善目标[/td]
-[td]敌对目标[/td][/tr]
-[tr]
-[td]默认[/td]
-[td]爪子[/td]
-[td]精灵之火(野性)[/td][/tr]
-[tr]
-[td]mod键[/td]
-[td]荆棘术[/td]
-[td]站起来月火术[/td][/tr]
-[/table]
+| 变形状态下： | 非战斗，鼠标指向友善目标 | 敌对目标     |
+|--------|--------------|----------|
+| 默认     | 爪子           | 精灵之火(野性) |
+| mod键   | 荆棘术          | 站起来月火术   |
 
 主要是防止误触，导致战斗中站起来。而且一般战斗中也不会去补爪子和荆棘术
 </details>
 
-### Key 2 主要技能
+### Key 2 主要技能：触/槌击/爪击/扫击
 <details>
 人型： 治疗之触，默认4级触，mod键顶级触。 可以根据需求进一步细化
 
@@ -145,7 +123,7 @@
 
 </details>
 
-### Key 3 主要技能
+### Key 3 主要技能:愈合/挥击/凶猛撕咬/猛虎之怒
 <details>
 人：愈合，优先级为：鼠标指向>友方的目标>友方的目标目标>默认(自身)
 
@@ -166,7 +144,7 @@
 熊：挥击
 </details>
 
-### Key 4 主要技能
+### Key 4 主要技能:飓风/宁静/挫志咆哮/撕扯
 <details>
 人：飓风/宁静
 
@@ -177,22 +155,27 @@
 这个设计是偶尔用来飓风开怪，1级就够
 
 猫：撕扯
+
 熊：挫志咆哮
 </details>
 
 ### Key 5 驱散技能
 <details>
 人：解除诅咒、驱毒术，混合了指向休眠、指向安抚动物和指向复生
+
 ```
 #showtooltip
 /cancelform [@mouseover,exists]
 /cast [mod,@mouseover,harm,nodead]安抚动物; [@mouseover,harm,nodead]休眠;[@mouseover,help,dead][help,dead]复生; [mod,@mouseover,help,nodead][mod]驱毒术; [@mouseover,help,nodead][]解除诅咒
 ```
-10/16 优化了解除变形的条件，进一步防止熊形态误触。
+
 </details>
 
-### Key 6 激活 [color=deeppink]* 10/10更新[/color]
-<details>
+### Key 6 激活
+<details><summary>高级版：一键给奶妈激活</summary>
+<p>
+
+**基础版：**
 ```
 #showtooltip
 /cancelform
@@ -203,28 +186,37 @@
 这个简单说明一下，有友善目标则对友善目标施放，没有则选择事先确定的角色名称并施放。以熊的视角为例，看到奶妈没蓝的时候把怪拍晕，然后直接点这个甩出。这里不做指向是因为激活往往关乎一场战斗的成败，给错目标就很僵硬。
 
 **高级版：**(推荐有一定宏基础的朋友使用)
-原理跟抢怪宏一样，方便调整快速激活目标。具体就不赘述了，可以翻阅160-183楼的讨论。
+
+原理跟抢怪宏一样，方便调整快速激活目标。具体就不赘述了，<s>可以翻阅160-183楼的讨论。</s>
+
 ```
 /run local s,b=UnitName("target"),"MultiBarRightButton";EditMacro("激活",_,_,string.format("/click [mod]%s8\n/stopmacro [mod]\n/cancelform\n/target [harm][noexists]%s\n/cast [mod:alt,@player][]激活\n/targetlastenemy",b,s),1,1)
 /p 已设定>> %t <<为[激活]目标
 ```
+
+</p>
 </details>
-### Key Q
+
+### Key Q 变猫/潜行/猛虎毁灭/撕毁/熊形态下嘲讽、群嘲
 <details>
+
 ```
 #showtooltip
 /cancelform [noform:1/3]
 /cast [mod,form:1]挑战咆哮; [form:1] 低吼
 /cast [form:3,nostealth,combat] 撕碎; [stealth,harm,nodead,exists]毁灭; [form:3,nocombat] 潜行; [noform:3] 猎豹形态
 ```
+
 集变猫，潜行，猛虎毁灭，撕毁，熊形态下嘲讽、群嘲于一身的多功能宏。基于本版一位大佬的分享，那个帖子一下子找不到了
 
-熊形态下是低吼和挑战咆哮 [del]这个是外挂的，因为我zs的嘲讽是Q，已经习惯了。[/del]
+熊形态下是低吼和挑战咆哮 <s>这个是外挂的，因为我zs的嘲讽是Q，已经习惯了。</s>
 </details>
 
-### Key E 变熊/冲锋/重击 [color=deeppink]* 10/16更新：增加了下马和取消拯救[/color]
-<details>
+### Key E 变熊/冲锋/重击
+<details><summary>10/16更新：增加了下马和取消拯救</summary>
+<p>
 人/熊：
+
 ```
 #showtooltip
 /dismount
@@ -235,6 +227,7 @@
 /cast [form:1,@mouseover, harm, nodead] [form:1] 野性冲锋;[noform:1] 巨熊形态
 /cast [form:1,combat]重击
 ```
+
 连按两下可以直接冲锋，不过因为当前变身存在bug，变身后的怒气获取有延迟，一般要按2下才冲出去
 混合了鼠标指向，指哪儿冲哪儿。
 
@@ -244,6 +237,7 @@
 将重击混编入冲锋中，缺点是图标会只显示冲锋的，因此你可能需要另外做一个重击的CD监视
 
 猫：发现自己猫形态下变熊会直接按鼠标滚轮 很少按E键。反而猫形态下变身骗能量是个更常见的需求，因此E键调整为骗能量。
+
 ```
 #showtooltips
 /cancelaura 兽群领袖
@@ -251,7 +245,7 @@
 /cancelform
 /cast 猎豹形态
 ```
-</details>
+</p></details>
 
 ### Key R 非熊形态回春/熊形态狂怒、狂暴回复
 <details><summary>(Rejuvenation，所以放R)</summary>
