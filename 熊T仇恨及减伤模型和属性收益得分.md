@@ -39,6 +39,8 @@
 | 躲闪   | 5.15%  |
 
 ### 各属性收益
+*如无特殊说明，本文所有攻防模型都基于面对63级boss时的情况。*
+
 #### 基础属性
 - 1力量=2AP，7力量=14AP=1.1DPS（武器平衡）
 - 20敏捷=1%爆击、1%躲闪、40护甲（熊形态敏捷不加AP，猫形态1敏捷=1AP）
@@ -68,22 +70,43 @@
 
 考虑到各类buff、药剂，实际的护甲「软上限」在12000-13000左右。
 
+##### 防御
+基础防御为300，每1点防御提供：0.04%被命中减少，0.04%躲闪，0.04%被爆击减少（熊没有招架和格挡）
+
 ##### 抗性
-面对63级boss时，抗性上限为**315**。可以减免75%的对应属性伤害
+抗性上限为**315**。可以减免75%的对应属性伤害
 
+#### 基本攻防模型
+按照上述裸体面板：（这里仅列出结果，相关理论请小伙伴自行翻阅资料。）
 
-这里仅列出结果，相关理论请小伙伴自行翻阅资料。按照上述裸体面板，收到63级怪物攻击：
+##### 攻击
+
+|结果| 几率 |
+|-----|--------|
+| 未命中 | 8.60%  |
+| 躲闪  | 5.60% |
+| 招架  | 14.00% |
+| 偏斜  | 40.00% |
+| 暴击  | 12.55%  |
+| 命中  | 19.25%  |
+
+##### 被攻击
 
 |结果| 几率 |
 |-----|--------|
 | 未命中 | 4.40%  |
 | 躲闪  | 4.55% |
-| 碾压  | 15.00% |
+| 碾压  | 15.00%  |
 | 暴击  | 5.60%  |
 | 命中  | 70.45%  |
 
 
-
+#### 参考资料：
+- [Classic Feral Druid DPS Attributes and Stat Guide - WoW Classic 1.13](https://classic.wowhead.com/guides/feral-druid-dps-stat-priority-classic-wow)
+- [Attack Table](https://wowwiki.fandom.com/wiki/Attack_table)
+- [Classic WoW Threat Guide](https://cn.classic.wowhead.com/guides/threat-overview-classic-wow)
+- [Overview of Stats on Classic WoW - What Each Stat Does](https://classic.wowhead.com/guides/classic-wow-stats-and-attributes-overview)
+- [Armor and Damage Reduction Calculations](https://forum.nostalrius.org/viewtopic.php?f=24&t=17968)
 
 ***
 
