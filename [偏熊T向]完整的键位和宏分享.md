@@ -181,9 +181,22 @@
 /cancelform
 /target [harm][noexists] 奶妈的名字
 /cast [mod:alt,@player][]激活
+/w 
 /targetlastenemy
 ```
 这个简单说明一下，有友善目标则对友善目标施放，没有则选择事先确定的角色名称并施放。以熊的视角为例，看到奶妈没蓝的时候把怪拍晕，然后直接点这个甩出。这里不做指向是因为激活往往关乎一场战斗的成败，给错目标就很僵硬。
+
+**密语版：**
+```
+#showtooltip
+/cancelform
+/target [harm][noexists] 奶妈的名字
+/cast [mod:alt,@player][]激活
+/run local n,s=UnitName("target"),"给你激活了！ 暂停施法快速回蓝吧" if n~=UnitName("player") then SendChatMessage(s,"whisper",nil,n) end
+/targetlastenemy
+```
+这个简单说明一下，有友善目标则对友善目标施放，没有则选择事先确定的角色名称并施放。以熊的视角为例，看到奶妈没蓝的时候把怪拍晕，然后直接点这个甩出。这里不做指向是因为激活往往关乎一场战斗的成败，给错目标就很僵硬。
+
 
 **高级版：**(推荐有一定宏基础的朋友使用)
 
