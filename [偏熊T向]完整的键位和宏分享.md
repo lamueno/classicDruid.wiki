@@ -7,7 +7,7 @@
 2. 与1相同，快速变猫、快速变熊会导致'兽群领袖'buff消失。
 
 针对1,2 感谢 @lqyeer 大佬的提点,我们可以通过在变形前主动取消这两个光环来解决。注意顺序必须在/cancelform之前。
-```
+```lua
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
 /cancelform
@@ -29,7 +29,7 @@
 > Set bonuses that have the same benefit as item effects are actually overwriting the identical item effect, but only if the set bonus is gained after the matching item is equipped. An example is the Wyrmhide Spaulders, and the Devilsaur Armor Set bonus, which each have an incredible +2% chance to hit. If you equip both pieces of Devilsaur Armor, and then equip the Wyrmhide Spaulders, everything works fine. On the other hand, if you were already wearing the Wyrmhide Spaulders, and then equip the Devilsaur Armor, its set bonus will overwrite the Wyrmhide shoulders bonus. At that point the 2% hit bonus from the Spaulders is gone, and even unequipping the Devilsaur Armor won’t give it back. Only un-equipping and re-equipping the Wyrmhide Spaulders will fix the issue. We think this is actually the source of the +hit bonus issues, and we’re also working on a hotfix for this issue.
 
 目前的解决方法是：每次切换地图，在起buff前，脱下然后再穿上所有提供命中的装备。如果你有魔暴龙套，记得先穿魔暴龙，再穿其他命中装。
-```
+```lua
 /run local gear_slot={1,7,10} for _,s in pairs(gear_slot) do PickupInventoryItem(s) PutItemInBackpack() end
 /eq 魔暴龙皮手套
 /eq 魔暴龙皮护腿
@@ -82,7 +82,7 @@
 ### Key 1 buff和远程：野性印记/荆棘术/精灵之火/精灵之火（野性）/清晰预兆
 <details>
 
-```
+```lua
 #showtooltip
 /cancelform [@mouseover,help,nocombat][noexists,nocombat][mod,harm,nodead]
 /施放 [btn:2]清晰预兆;[form:1/3,harm][@mouseover,form:1/3,harm]精灵之火（野性）;[mod,harm,nodead]月火术;[harm,nodead]精灵之火;[mod,@mouseover,help][mod]荆棘术;[@mouseover,help,nodead][]野性印记
@@ -107,14 +107,14 @@
 <details>
 人型： 治疗之触，默认4级触，mod键顶级触。 可以根据需求进一步细化
 
-```
+```lua
 #showtooltip
 /cast [@mouseover,mod,help,nodead][mod,help,nodead][mod,@targettarget,help,nodead][mod]治疗之触;[@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][]治疗之触(等级 4)
 ```
 
 熊猫：熊形态取消拯救，猫不会。这样偶尔变猫挠也不冲突。
 
-```
+```lua
 #showtooltip
 /cancelaura [form:1]强效拯救祝福
 /startattack
@@ -127,7 +127,7 @@
 <details>
 人：愈合，优先级为：鼠标指向>友方的目标>友方的目标目标>默认(自身)
 
-```
+```lua
 #showtooltip
 /cancelform
 /cast [@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][] 愈合
@@ -135,7 +135,7 @@
 
 猫：凶猛撕咬/猛虎之怒。这个设计的考虑是能高星凶猛就凶猛，来不及就直接猛虎。
 
-```
+```lua
 #showtooltip
 /startattack
 /cast [mod] 猛虎之怒; 凶猛撕咬
@@ -148,7 +148,7 @@
 <details>
 人：飓风/宁静
 
-```
+```lua
 #showtooltip
 /cast [mod:alt]宁静;[mod:shift]飓风;飓风(等级 1)
 ```
@@ -163,7 +163,7 @@
 <details>
 人：解除诅咒、驱毒术，混合了指向休眠、指向安抚动物和指向复生
 
-```
+```lua
 #showtooltip
 /cancelform [@mouseover,exists]
 /cast [mod,@mouseover,harm,nodead]安抚动物; [@mouseover,harm,nodead]休眠;[@mouseover,help,dead][help,dead]复生; [mod,@mouseover,help,nodead][mod]驱毒术; [@mouseover,help,nodead][]解除诅咒
@@ -176,7 +176,7 @@
 <p>
 
 **基础版：**
-```
+```lua
 #showtooltip
 /cancelform
 /target [harm][noexists] 奶妈的名字
@@ -187,7 +187,7 @@
 这个简单说明一下，有友善目标则对友善目标施放，没有则选择事先确定的角色名称并施放。以熊的视角为例，看到奶妈没蓝的时候把怪拍晕，然后直接点这个甩出。这里不做指向是因为激活往往关乎一场战斗的成败，给错目标就很僵硬。
 
 **密语版：**
-```
+```lua
 #showtooltip
 /cancelform
 /target [harm][noexists] 奶妈的名字
@@ -195,8 +195,6 @@
 /run local n,s=UnitName("target"),"给你激活了！ 暂停施法快速回蓝吧" if n~=UnitName("player") then SendChatMessage(s,"whisper",nil,n) end
 /targetlastenemy
 ```
-这个简单说明一下，有友善目标则对友善目标施放，没有则选择事先确定的角色名称并施放。以熊的视角为例，看到奶妈没蓝的时候把怪拍晕，然后直接点这个甩出。这里不做指向是因为激活往往关乎一场战斗的成败，给错目标就很僵硬。
-
 
 **高级版：**(推荐有一定宏基础的朋友使用)
 
@@ -213,7 +211,7 @@
 ### Key Q 变猫/潜行/猛虎毁灭/撕毁/熊形态下嘲讽、群嘲
 <details>
 
-```
+```lua
 #showtooltip
 /cancelform [noform:1/3]
 /cast [mod,form:1]挑战咆哮; [form:1] 低吼
@@ -232,7 +230,7 @@
 <p>
 人/熊：
 
-```
+```lua
 #showtooltip
 /dismount
 /cancelaura [noform:1] 兽群领袖
@@ -253,7 +251,7 @@
 
 猫：发现自己猫形态下变熊会直接按鼠标滚轮 很少按E键。反而猫形态下变身骗能量是个更常见的需求，因此E键调整为骗能量。
 
-```
+```lua
 #showtooltips
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
@@ -265,7 +263,7 @@
 ### Key R 非熊形态回春/熊形态狂怒、狂暴回复
 <details><summary>(Rejuvenation，所以放R)</summary>
 
-```
+```lua
 #showtooltip
 /cancelform [noform:1]
 /cast [mod,form:1]狂暴回复;[form:1]狂怒
@@ -282,7 +280,7 @@
 <details>
 人：战斗树皮/非战斗观察
 
-```
+```lua
 #showtooltip
 /target [@mouseover,help,nocombat]
 /ins
@@ -290,7 +288,7 @@
 ```
 
 熊：无缝嗑药
-```
+```lua
 #showtooltip 特效治疗药水
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
@@ -308,7 +306,7 @@
 ### Key T 饰品/武器
 <details><summary>Trinket，所以放T</summary>
 
-```
+```lua
 #showtooltip
 /use [mod]16;14
 ```
@@ -319,7 +317,7 @@
 <details>
 人：缠绕根须/自然之握/交易
 
-```
+```lua
 #showtooltip [mod]自然之握;纠缠根须
 /cancelform
 /target [@mouseover,help,nocombat]
@@ -328,7 +326,7 @@
 ```
 
 熊：神技不解释。不是工程的可以自由安排。 加了mod和combat条件防止误触。
-```
+```lua
 #showtooltip 地精工兵炸药
 /stopmacro [nomod][nocombat]
 /cancelaura 兽群领袖
@@ -345,7 +343,7 @@
 <details><summary>从这里开始的按键放在其他动作条</summary>
 
 #### Key H 影遁吃喝
-```
+```lua
 #showtooltip
 /cancelform
 /use [mod]嫩狼肉排;魔法晶水
@@ -354,7 +352,7 @@
 默认只喝水，需要食物buff的shift+H，然后再按一次H可以实现隐身吃喝
 
 #### Key Z 下马/变回人型/影遁
-```
+```lua
 #showtooltip
 /dismount
 /cancelform
@@ -364,7 +362,7 @@
 #### M3 变猫变熊
 (M3是按下鼠标滚轮)
 方便变猫版，主要练级用。直接按变猫；shift按变猫急奔；alt按变熊。
-```
+```lua
 #showtooltips
 /dismount
 /cancelaura 兽群领袖
@@ -375,7 +373,7 @@
 ```
 
 方便变熊版，满级后熊T可以调整成这个：直接按变熊；alt:变猫，shift按变猫急奔；ctrl变猫潜行。
-```
+```lua
 #showtooltips
 /dismount
 /cancelaura 兽群领袖
@@ -389,7 +387,7 @@
 
 #### M5 旅行
 (M5是鼠标前进键)
-```
+```lua
 #showtooltip
 /cancelform
 /cast [mod:shift,noswimming]XXXX缰绳; [mod:alt,noswimming]达图尔的变形魔棒; [swimming]水栖形态;旅行形态
@@ -397,7 +395,7 @@
 
 #### Key Y 独家抢怪/锁人宏
 **简易版**
-```
+```lua
 /cleartarget
 /tar 怪的名字
 /cleartarget [dead]
@@ -412,7 +410,7 @@
 1. 确定目标。仅限非战斗使用。
 这里我放置在右侧右边动作栏6号位置，可以根据实际情况修改。动作条的名称请参见[《考格威尔(Cogwheel's)宏命令完全指南》](https://bbs.nga.cn/read.php?tid=1858624)
 
-```
+```lua
 /run EditMacro("锁",_,_,format("/click [mod]ElvUI_Bar4Button7\n/stopmacro [mod]\n/cleartarget\n/tar %s\n/cleartarget [dead]\n/stopmacro [noexists]\n/run if GetRaidTargetIndex(\"target\")~=4 then SetRaidTarget(\"target\",4)end",UnitName("target")or ""),1,1)
 ```
 
@@ -436,7 +434,7 @@
 <details><summary>这些可以不绑定快捷键</summary>
 
 #### 乖巧讨水
-```
+```lua
 /run local n,s,l=UnitName("target"),GetItemInfo(8079);if IsModifierKeyDown()then s="愿艾露恩与你同在！" else s=string.format("伟大的法师%s, 请给一点%s喝吧，谢谢！",n,l)end SendChatMessage(s,"whisper",nil,n)
 /stopmacro [mod]
 /e 正静静地看着%t
@@ -445,20 +443,20 @@
 
 
 #### OOM
-```
+```lua
 #showtooltip
 /run local c=string.format("%d", UnitPower("player")/UnitPowerMax("player")*100) SendChatMessage(c.."% 的法力剩余，需要回蓝！", "PARTY",nil, 1)
 /oom
 ```
 
 #### 炉石/月光林地
-```
+```lua
 #showtooltip
 /use [btn:1]炉石; [btn:2]传送：月光林地
 ```
 
 #### 搜索稀有怪
-```
+```lua
 /cleartarget
 /tar 游荡的基尔罗格之眼
 /tar 杰德
