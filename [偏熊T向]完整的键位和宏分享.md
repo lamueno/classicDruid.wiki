@@ -406,17 +406,17 @@
 ```
 怪的名字可以只输入前几个字，比如'血色'。所有以'血色'开头的怪都可以选到。
 
-**进阶版版**
+**进阶版**
 
 适合有一定wow lua基础的朋友，需要编辑两个宏：
 1. 确定目标。仅限非战斗使用。
 这里我放置在右侧右边动作栏6号位置，可以根据实际情况修改。动作条的名称请参见[《考格威尔(Cogwheel's)宏命令完全指南》](https://bbs.nga.cn/read.php?tid=1858624)
 
 ```lua
-/run EditMacro("锁",_,_,format("/click [mod]ElvUI_Bar4Button7\n/stopmacro [mod]\n/cleartarget\n/tar %s\n/cleartarget [dead]\n/stopmacro [noexists]\n/run if GetRaidTargetIndex(\"target\")~=4 then SetRaidTarget(\"target\",4)end",UnitName("target")or ""),1,1)
+/run EditMacro("抢",_,_,format("/click [mod]ElvUI_Bar4Button6\n/stopmacro [mod]\n/cleartarget\n/tar %s\n/cleartarget [dead]\n/stopmacro [noexists]\n/run if GetRaidTargetIndex(\"target\")~=4 then SetRaidTarget(\"target\",4)end",UnitName("target")or ""),1,1)
 ```
 
-2. 锁定，名称“锁”。
+2. 用于实际锁定目标，名称“抢”。
 ```
 
 ```
@@ -429,6 +429,14 @@
 4. 可以根据需要在“抢怪宏”的最后加上“/cast 月火术”。这里就不赘述了，懂的自然懂。
 
 凭借这个宏，我曾经在跟一位ms两人在大概3-4个小队的人群中连续抢到赤脊山暗影宝珠的任务怪。
+
+**突破版**
+上述宏最终是受限于255字符。如果你有使用类似MacroToolkit一类的插件，可以突破255字符限制,那么不妨试试下面这款
+```lua
+/run local s;if UnitName("target") then s="/tar "..UnitName("target") else s="/targetenemy" end;EditMacro("抢",nil,nil,string.format("/click [mod]ElvUI_Bar4Button6\n/stopmarcro [mod]\n/cleartarget\n%s\n/cleartarget [dead]\n/stopmacro [noexists]\n/run if GetRaidTargetIndex(\"target\")~=4 then SetRaidTarget(\"target\",4)end",s),1,1)
+```
+增加的功能是，如果你选中了一个目标，那么就会锁定同名怪；如果当前没有目标，那就自动选中并标记最近的怪。
+
 </details>
 
 
