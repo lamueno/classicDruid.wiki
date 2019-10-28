@@ -233,7 +233,7 @@
 ```lua
 #showtooltip
 /dismount
-/cancelaura [noform:1] 兽群领袖
+/cancelaura 兽群领袖
 /cancelaura 强效拯救祝福
 /cancelform [noform:1]
 /target [@mouseover, harm, nodead]
@@ -255,9 +255,11 @@
 #showtooltips
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
-/cancelform
+/cast [form:3]猎豹形态
 /cast 猎豹形态
 ```
+注意： 采用 `/cast [form:3]猎豹形态` 可以避免在GCD中进入人型。但是经测试，`/cancelaura`是不接受条件判断的，也就是说加不加`[form:x]`的条件都会执行cancelaura的操作。因此，最好的办法还是尽量避免GCD中使用变形宏。
+
 </p></details>
 
 ### Key R 非熊形态回春/熊形态狂怒、狂暴回复
@@ -367,7 +369,7 @@
 /dismount
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
-/cancelform
+/cast [form:1]巨熊形态;[form:2]水栖形态;[form:3]猎豹形态;[form:4]旅行形态
 /cast [mod:alt]巨熊形态;[mod:shift][]猎豹形态
 /cast [mod:shift]急奔
 ```
@@ -378,7 +380,7 @@
 /dismount
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
-/cancelform
+/cast [form:1]巨熊形态;[form:2]水栖形态;[form:3]猎豹形态;[form:4]旅行形态
 /cast [mod]猎豹形态; 巨熊形态
 /cast [mod:shift]急奔
 /cast [mod:ctrl]潜行
