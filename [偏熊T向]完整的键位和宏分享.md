@@ -85,7 +85,7 @@
 ```lua
 #showtooltip
 /cancelform [@mouseover,help,nocombat][noexists,nocombat][mod,harm,nodead]
-/施放 [btn:2]清晰预兆;[form:1/3,harm][@mouseover,form:1/3,harm]精灵之火（野性）;[mod,harm,nodead]月火术;[harm,nodead]精灵之火;[mod,@mouseover,help][mod]荆棘术;[@mouseover,help,nodead][]野性印记
+/施放 [btn:2]清晰预兆;[@mouseover,form:1/3,harm][form:1/3,harm]精灵之火（野性）;[mod,harm,nodead]月火术;[harm,nodead]精灵之火;[mod,@mouseover,help][mod]荆棘术;[@mouseover,help,nodead][]野性印记
 ```
 
 **说明：**
@@ -119,6 +119,7 @@
 /cancelaura [form:1]强效拯救祝福
 /startattack
 /cast [mod,form:3]扫击; [form:3]爪击;[form:1]槌击
+/cast [form:1]精灵之火（野性）
 ```
 
 </details>
