@@ -450,7 +450,13 @@
 /stopmacro [mod]
 /e 正静静地看着%t
 ```
-10/16更新:优化结构，增加感谢语。按mod键表达感谢！更新为魔法晶水
+
+**面包+水
+```lua
+/run local n,s,w=UnitName("target"),GetItemInfo(8079) local _,f=GetItemInfo(8076);if IsModifierKeyDown()then s="愿艾露恩与你同在！" else s=string.format("伟大的法师%s, 请给一点%s和%s吧，谢谢！",n,w,f)end SendChatMessage(s,"whisper",nil,n)
+/stopmacro [mod]
+/e 正静静地看着%t
+```
 
 
 #### OOM
@@ -477,6 +483,16 @@
 /p 搜索到>>%t<< 标记为{三角}
 ```
 点评：最近打完美贡品催生了这个宏，然后跟之前的卡杰德整合在一起
+
+#### 手雷：按一下选择再按一下取消
+```lua
+#showtooltip
+/dismount
+/cancelform
+/stopcasting
+/use 铁皮手雷
+```
+
 </details>
 
 最后想说的是，宏是个非常个性化的东西。每个人找到自己的习惯就好，所以如果小伙伴有什么需求，欢迎留言。我会尽力帮忙的
