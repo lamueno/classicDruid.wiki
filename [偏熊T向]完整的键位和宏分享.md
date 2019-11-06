@@ -329,6 +329,7 @@
 ```
 
 熊：神技不解释。不是工程的可以自由安排。 加了mod和combat条件防止误触。
+![Mi9RBt.gif](https://s2.ax1x.com/2019/11/06/Mi9RBt.gif)
 ```lua
 #showtooltip 地精工兵炸药
 /stopmacro [nomod][nocombat]
