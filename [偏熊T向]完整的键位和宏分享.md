@@ -173,28 +173,31 @@
 </details>
 
 ### Key 6 激活
-<details><summary>高级版：一键给奶妈激活</summary>
+<details><summary>包含基础版，密语版，一键高级版</summary>
 <p>
 
 **基础版：**
 ```lua
 #showtooltip
+/cancelaura 兽群领袖
+/cancelaura 狩猎突击
 /cancelform
 /target [harm][noexists] 奶妈的名字
 /cast [mod:alt,@player][]激活
-/w 
 /targetlastenemy
 ```
-这个简单说明一下，有友善目标则对友善目标施放，没有则选择事先确定的角色名称并施放。以熊的视角为例，看到奶妈没蓝的时候把怪拍晕，然后直接点这个甩出。这里不做指向是因为激活往往关乎一场战斗的成败，给错目标就很僵硬。
+这个简单说明一下，有友善目标则对友善目标施放，没有则选择事先确定的角色名称并施放。按下alt键给自己激活。
+
+以熊的视角为例，看到奶妈没蓝的时候把怪拍晕，然后直接点这个甩出。这里不做指向是因为激活往往关乎一场战斗的成败，给错目标就很僵硬。
 
 **密语版：**
 ```lua
 #showtooltip
+/cancelaura 兽群领袖
+/cancelaura 狩猎突击
 /cancelform
-/target [harm][noexists] 奶妈的名字
 /cast [mod:alt,@player][]激活
 /run local n,s=UnitName("target"),"给你激活了！ 暂停施法快速回蓝吧" if n~=UnitName("player") then SendChatMessage(s,"whisper",nil,n) end
-/targetlastenemy
 ```
 
 **高级版：**(推荐有一定宏基础的朋友使用)
@@ -452,7 +455,7 @@
 /e 正静静地看着%t
 ```
 
-**面包+水
+#### 面包+水
 ```lua
 /run local n,s,w=UnitName("target"),GetItemInfo(8079) local _,f=GetItemInfo(8076);if IsModifierKeyDown()then s="愿艾露恩与你同在！" else s=string.format("伟大的法师%s, 请给一点%s和%s吧，谢谢！",n,w,f)end SendChatMessage(s,"whisper",nil,n)
 /stopmacro [mod]
@@ -493,6 +496,21 @@
 /stopcasting
 /use 铁皮手雷
 ```
+
+#### 迅捷大触
+纯熊是没有迅捷的，但是很多奶熊问到这个
+
+```
+#showtooltip
+/dismount
+/stand
+/stopcasting
+/use [mod]自然迅捷
+/use [@mouseover,help][help][@targettarget,help][]治疗之触
+```
+**说明：**直接按读大触，按mod键迅捷+大触
+
+
 
 </details>
 
