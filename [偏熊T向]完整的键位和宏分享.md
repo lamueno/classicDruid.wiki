@@ -438,7 +438,7 @@
 **突破版**
 上述宏最终是受限于255字符。如果你有使用类似MacroToolkit一类的插件，可以突破255字符限制,那么不妨试试下面这款
 ```lua
-/run local s;if UnitName("target") then s="/tar "..UnitName("target") else s="/targetenemy" end;EditMacro("抢",nil,nil,string.format("/click [mod]ElvUI_Bar4Button6\n/stopmarcro [mod]\n/cleartarget\n%s\n/cleartarget [dead]\n/stopmacro [noexists]\n/run if GetRaidTargetIndex(\"target\")~=4 then SetRaidTarget(\"target\",4)end",s),1,1)
+/run local s;if UnitName("target") then s="/tar "..UnitName("target") else s="/targetenemy" end;EditMacro("抢",nil,nil,string.format("/click [mod]ElvUI_Bar4Button6\n/stopmacro [mod]\n/cleartarget\n%s\n/cleartarget [dead]\n/stopmacro [noexists]\n/run if GetRaidTargetIndex(\"target\")~=4 then SetRaidTarget(\"target\",4)end",s),1,1)
 ```
 增加的功能是，如果你选中了一个目标，那么就会锁定同名怪；如果当前没有目标，那就自动选中并标记最近的怪。
 
