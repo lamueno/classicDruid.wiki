@@ -24,20 +24,6 @@
 <img src=https://s2.ax1x.com/2019/09/23/uiFu7T.gif></img>
 
 5. '自然武器'提供的伤害加成会在给自己激活后变为白字。但这个仅是个显示bug，白字数值与天赋加成后的绿字一致。
-6. 装备提供的命中bug，<url src=https://us.forums.blizzard.com/en/wow/t/buff-cap-and-hidden-auras/297178/2>蓝贴已经解释了bug形成的原因</url>。
-这里摘录一段蓝贴：
-> Set bonuses that have the same benefit as item effects are actually overwriting the identical item effect, but only if the set bonus is gained after the matching item is equipped. An example is the Wyrmhide Spaulders, and the Devilsaur Armor Set bonus, which each have an incredible +2% chance to hit. If you equip both pieces of Devilsaur Armor, and then equip the Wyrmhide Spaulders, everything works fine. On the other hand, if you were already wearing the Wyrmhide Spaulders, and then equip the Devilsaur Armor, its set bonus will overwrite the Wyrmhide shoulders bonus. At that point the 2% hit bonus from the Spaulders is gone, and even unequipping the Devilsaur Armor won’t give it back. Only un-equipping and re-equipping the Wyrmhide Spaulders will fix the issue. We think this is actually the source of the +hit bonus issues, and we’re also working on a hotfix for this issue.
-
-目前的解决方法是：每次切换地图，在起buff前，脱下然后再穿上所有提供命中的装备。如果你有魔暴龙套，记得先穿魔暴龙，再穿其他命中装。
-```lua
-/run local gear_slot={1,7,10} for _,s in pairs(gear_slot) do PickupInventoryItem(s) PutItemInBackpack() end
-/eq 魔暴龙皮手套
-/eq 魔暴龙皮护腿
-/eq 不可宽恕者的面具
-```
-点一次脱，再点一次穿。gear_slot里面修改为你的命中装部位即可。
-附上装备部位代码：
-<img src=https://vignette.wikia.nocookie.net/wowwiki/images/a/ae/InventorySlots.jpg></img>
 
 </details>
 
@@ -84,8 +70,8 @@
 
 ```lua
 #showtooltip
-/cancelform [@mouseover,help,nocombat][noexists,nocombat][mod,harm,nodead]
-/施放 [btn:2]清晰预兆;[@mouseover,form:1/3,harm][form:1/3,harm]精灵之火（野性）;[mod,harm,nodead]月火术;[harm,nodead]精灵之火;[mod,@mouseover,help][mod]荆棘术;[@mouseover,help,nodead][]野性印记
+/cancelform [@mouseover,help,nocombat][noexists,nocombat][mod,harm]
+/施放 [btn:2]清晰预兆;[@mouseover,form:1/3,harm][form:1/3,harm]精灵之火（野性）;[mod,harm,nodead]月火术;[harm,nodead]精灵之火;[mod,@mouseover,help][mod]荆棘术;[@mouseover,help][]野性印记
 ```
 
 **说明：**
@@ -105,14 +91,29 @@
 
 ### Key 2 主要技能：触/槌击/爪击/扫击
 <details>
-人型： 治疗之触，默认4级触，mod键顶级触。 可以根据需求进一步细化
 
+#### 人型
 ```lua
 #showtooltip
-/cast [@mouseover,mod,help,nodead][mod,help,nodead][mod,@targettarget,help,nodead][mod]治疗之触;[@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][]治疗之触(等级 4)
+/stopcasting
+/cast [@mouseover,mod,help,nodead][mod,help,nodead][mod,@targettarget,help,nodead][mod]治疗之触;[@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][]治疗之触(等级 7)
 ```
+**说明：** 治疗之触，默认7级触，mod键顶级触。 可以根据需求进一步细化
 
-熊猫：熊形态取消拯救，猫不会。这样偶尔变猫挠也不冲突。
+#### 迅捷大触
+纯熊是没有迅捷的，但是很多奶熊问到这个
+
+```
+#showtooltip
+/dismount
+/stand
+/stopcasting
+/use [mod]自然迅捷
+/use [@mouseover,mod,help,nodead][mod,help,nodead][mod,@targettarget,help,nodead][mod]治疗之触;[@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][]治疗之触(等级 7)
+```
+**说明：** 直接按读7级触，按mod键迅捷+大触
+
+#### 熊猫
 
 ```lua
 #showtooltip
@@ -121,53 +122,95 @@
 /cast [mod,form:3]扫击; [form:3]爪击;[form:1]槌击
 /cast [form:1]精灵之火（野性）
 ```
+**说明：** 熊形态可以自动取消拯救祝福。
 
 </details>
 
 ### Key 3 主要技能:愈合/挥击/凶猛撕咬/猛虎之怒
 <details>
-人：愈合，优先级为：鼠标指向>友方的目标>友方的目标目标>默认(自身)
-
+#### 人：愈合
 ```lua
 #showtooltip
 /cancelform
 /cast [@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][] 愈合
 ```
+**说明：** 优先级为：鼠标指向>友方的目标>友方的目标目标>默认(自身)
 
-猫：凶猛撕咬/猛虎之怒。这个设计的考虑是能高星凶猛就凶猛，来不及就直接猛虎。
-
+#### 猫：凶猛撕咬/猛虎之怒。
 ```lua
 #showtooltip
 /startattack
 /cast [mod] 猛虎之怒; 凶猛撕咬
 ```
+**说明：** 这个设计的考虑是能高星凶猛就凶猛，来不及就直接猛虎。
 
-熊：挥击
+#### 熊：挥击
 </details>
 
 ### Key 4 主要技能:飓风/宁静/挫志咆哮/撕扯
 <details>
-人：飓风/宁静
+
+#### 人：飓风/宁静
 
 ```lua
 #showtooltip
 /cast [mod:alt]宁静;[mod:shift]飓风;飓风(等级 1)
 ```
-这个设计是偶尔用来飓风开怪，1级就够
+**说明：** 这个设计是偶尔用来树皮+飓风开怪，1级就够
 
-猫：撕扯
+#### 猫：撕扯
 
-熊：挫志咆哮
+#### 熊：挫志咆哮
 </details>
 
-### Key 5 驱散技能
+### Key 5 驱散、控制、群伤：
 <details>
-人：解除诅咒、驱毒术，混合了指向休眠、指向安抚动物和指向复生
+
+#### 人：多功能驱散与控制技能：解除诅咒/驱毒术/复生/休眠/安抚动物/献祭之油/闪电钉
 
 ```lua
 #showtooltip
-/cancelform [@mouseover,exists]
-/cast [mod,@mouseover,harm,nodead]安抚动物; [@mouseover,harm,nodead]休眠;[@mouseover,help,dead][help,dead]复生; [mod,@mouseover,help,nodead][mod]驱毒术; [@mouseover,help,nodead][]解除诅咒
+/cast [mod,@mouseover,harm,nodead]安抚动物; [@mouseover,harm,nodead]休眠;[@mouseover,help,dead][help,dead][help,mod:shift]复生; [mod,@mouseover,help,nodead][mod:alt]驱毒术; [@mouseover,help,nodead][]解除诅咒
+```
+**说明：** 
+
+| 人型：  | 鼠标指向或选中友善目标| 鼠标指向敌对目标 |
+|------|--------------|--------|
+| 默认   | 解除诅咒 | 休眠   |
+| alt键 | 驱毒术          | 安抚动物    |
+| 目标死亡/shift键 | 复生          | n/a    |
+
+- 单独设计shift键进行战复是因为有时候目标已经释放，处于「不死不活」的状态。因此需要强制使用复生。
+- 取消了cancelform 实战中很少需要站起来放这些技能
+
+#### 熊：群拉
+```lua
+#showtooltip [mod]拉姆斯登的闪电钉;献祭之油
+/equipslot 14 拉姆斯登的闪电钉
+/stopmacro [nocombat]
+/use 拉姆斯登的闪电钉
+/cancelaura 兽群领袖
+/cancelaura 狩猎突击
+/cast [form:1]巨熊形态
+/use [combat]献祭之油
+/cast 巨熊形态
+```
+**说明**
+- 非战状态点击：装备「闪电钉」
+- 战斗状态点击：使用「闪电钉」和献祭之油
+- 默认显示献祭之油数量，按mod查看闪电钉冷却情况
+
+#### 猫：群伤，与熊形态类似。
+```lua
+#showtooltip [mod]拉姆斯登的闪电钉;献祭之油
+/equipslot 14 拉姆斯登的闪电钉
+/stopmacro [nocombat]
+/use 拉姆斯登的闪电钉
+/cancelaura 兽群领袖
+/cancelaura 狩猎突击
+/cast [form:3]猎豹形态
+/use [combat]献祭之油
+/cast 猎豹形态
 ```
 
 </details>
@@ -176,36 +219,40 @@
 <details><summary>包含基础版，密语版，一键高级版</summary>
 <p>
 
-**基础版：**
+#### 基础版
 ```lua
 #showtooltip
-/cancelaura 兽群领袖
-/cancelaura 狩猎突击
 /cancelform
 /target [harm][noexists] 奶妈的名字
 /cast [mod:alt,@player][]激活
 /targetlastenemy
 ```
-这个简单说明一下，有友善目标则对友善目标施放，没有则选择事先确定的角色名称并施放。按下alt键给自己激活。
+**说明**
+- 有友善目标则对友善目标施放，没有则选择事先确定的角色名称并施放。按下alt键给自己激活。
+- 以熊的视角为例，看到奶妈没蓝的时候把怪拍晕，然后直接点这个甩出。
+- 这里不做指向是因为激活往往关乎一场战斗的成败，给错目标就很僵硬。
 
-以熊的视角为例，看到奶妈没蓝的时候把怪拍晕，然后直接点这个甩出。这里不做指向是因为激活往往关乎一场战斗的成败，给错目标就很僵硬。
-
-**密语版：**
+#### 密语版
 ```lua
 #showtooltip
-/cancelaura 兽群领袖
-/cancelaura 狩猎突击
 /cancelform
 /cast [mod:alt,@player][]激活
 /run local n,s=UnitName("target"),"给你激活了！ 暂停施法快速回蓝吧" if n~=UnitName("player") then SendChatMessage(s,"whisper",nil,n) end
 ```
 
-**高级版：**(推荐有一定宏基础的朋友使用)
-
+#### 高级版
+(推荐有一定宏基础的朋友使用)
 原理跟抢怪宏一样，方便调整快速激活目标。具体就不赘述了，<s>可以翻阅160-183楼的讨论。</s>
 
+```lua
+/run local s,b=UnitName("target") or "","ElvUI_Bar4Button";EditMacro("激活",nil,nil,string.format("/click [mod]%s8\n/stopmacro [mod]\n/cancelform\n/target [harm][noexists]%s\n/cast [mod:alt,@player][]激活\n/targetlastenemy",b,s),1,1)
+/p 已设定>> %t <<为[激活]目标
 ```
-/run local s,b=UnitName("target"),"MultiBarRightButton";EditMacro("激活",_,_,string.format("/click [mod]%s8\n/stopmacro [mod]\n/cancelform\n/target [harm][noexists]%s\n/cast [mod:alt,@player][]激活\n/targetlastenemy",b,s),1,1)
+
+#### 高级密语版
+超过256字符，需要配合类似MacroToolkit一类的插件使用。
+```
+/run local s,b=UnitName("target") or "","ElvUI_Bar4Button";EditMacro("激活",nil,nil,string.format("/click [mod]%s8\n/stopmacro [mod]\n/cancelform\n/target [harm][noexists]%s\n/cast [mod:alt,@player][]激活\n/run local n,s=UnitName(\"target\"),\"给你激活了！暂停施法享受400%%回蓝吧！\" if n~=UnitName(\"player\")then SendChatMessage(s,\"whisper\",nil,n)end",b,s),1,1)
 /p 已设定>> %t <<为[激活]目标
 ```
 
@@ -222,17 +269,16 @@
 /cast [form:3,nostealth,combat] 撕碎; [stealth,harm,nodead,exists]毁灭; [form:3,nocombat] 潜行; [noform:3] 猎豹形态
 ```
 
-集变猫，潜行，猛虎毁灭，撕毁，熊形态下嘲讽、群嘲于一身的多功能宏。基于本版一位大佬的分享，那个帖子一下子找不到了
-
-注意：没学水栖形态的朋友，请把3全部改成2。
-
-熊形态下是低吼和挑战咆哮 <s>这个是外挂的，因为我zs的嘲讽是Q，已经习惯了。</s>
+**说明**
+- 集变猫，潜行，猛虎毁灭，撕毁，熊形态下嘲讽、群嘲于一身的多功能宏。基于本版一位大佬的分享，那个帖子一下子找不到了
+- 注意：没学水栖形态的朋友，请把3全部改成2。
+- 熊形态下是低吼和挑战咆哮 <s>这个是外挂的，因为我zs的嘲讽是Q，已经习惯了。</s>
 </details>
 
 ### Key E 变熊/冲锋/重击
 <details><summary>10/16更新：增加了下马和取消拯救</summary>
 <p>
-人/熊：
+#### 人/熊：
 
 ```lua
 #showtooltip
@@ -245,16 +291,13 @@
 /cast [form:1,combat]重击
 ```
 
-连按两下可以直接冲锋，不过因为当前变身存在bug，变身后的怒气获取有延迟，一般要按2下才冲出去
-混合了鼠标指向，指哪儿冲哪儿。
+**说明**
+- 连按两下可以直接冲锋，不过因为当前变身存在bug，变身后的怒气获取有延迟，一般要按2下才冲出去
+- 混合了鼠标指向，指哪儿冲哪儿。
+- 有朋友可能会觉得冲锋和重击有GCD放不出来的。如果你知道战士的冲锋断筋宏，就不难理解了。关键词：距离。重击0-5码，冲锋8-25码
+- 将重击混编入冲锋中，缺点是图标会只显示冲锋的，因此你可能需要另外做一个重击的CD监视
 
-有朋友可能会觉得冲锋和重击有GCD放不出来的。如果你知道战士的冲锋断筋宏，就不难理解了。关键词：距离。
-重击0-5码，冲锋8-25码
-
-将重击混编入冲锋中，缺点是图标会只显示冲锋的，因此你可能需要另外做一个重击的CD监视
-
-猫：发现自己猫形态下变熊会直接按鼠标滚轮 很少按E键。反而猫形态下变身骗能量是个更常见的需求，因此E键调整为骗能量。
-
+#### 猫
 ```lua
 #showtooltips
 /cancelaura 兽群领袖
@@ -262,7 +305,9 @@
 /cast [form:3]猎豹形态
 /cast 猎豹形态
 ```
-注意： 采用 `/cast [form:3]猎豹形态` 可以避免在GCD中进入人型。但是经测试，`/cancelaura`是不接受条件判断的，也就是说加不加`[form:x]`的条件都会执行cancelaura的操作。因此，最好的办法还是尽量避免GCD中使用变形宏。
+**说明：**
+- 发现自己猫形态下变熊会直接按鼠标滚轮 很少按E键。反而猫形态下变身骗能量是个更常见的需求，因此E键调整为骗能量。
+- 注意： 采用 `/cast [form:3]猎豹形态` 可以避免在GCD中进入人型。但是经测试，`/cancelaura`是不接受条件判断的，也就是说加不加`[form:x]`的条件都会执行cancelaura的操作。因此，最好的办法还是尽量避免GCD中使用变形宏。
 
 </p></details>
 
@@ -496,21 +541,6 @@
 /stopcasting
 /use 铁皮手雷
 ```
-
-#### 迅捷大触
-纯熊是没有迅捷的，但是很多奶熊问到这个
-
-```
-#showtooltip
-/dismount
-/stand
-/stopcasting
-/use [mod]自然迅捷
-/use [@mouseover,help][help][@targettarget,help][]治疗之触
-```
-**说明：**直接按读大触，按mod键迅捷+大触
-
-
 
 </details>
 
