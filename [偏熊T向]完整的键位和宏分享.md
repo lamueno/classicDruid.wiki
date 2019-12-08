@@ -138,7 +138,7 @@
 <details><summary>包含愈合/挥击/凶猛撕咬</summary>
 
 #### 人：愈合
-#### K3人
+##### K3人
 ```lua
 #showtooltip
 /dismount
@@ -147,8 +147,7 @@
 /cancelform
 /cast [@mouseover,help] [help] [@targettarget,help] [] 愈合
 ```
-**说明：**
-- 标准的治疗宏，施放顺序为：鼠标指向>友善目标>目标的友善目标>默认（自身）
+**说明：** 标准的治疗宏，施放顺序为：鼠标指向>友善目标>目标的友善目标>默认（自身）
 
 #### 猫：凶猛撕咬
 #### 熊：挥击
@@ -172,7 +171,7 @@
 #### 熊：挫志咆哮
 </details>
 
-### Key 5 驱散、控制、群伤：
+### Key 5 驱散、控制、群伤
 <details><summary>包含解除诅咒/驱毒术/复生/休眠/安抚动物/献祭之油/闪电钉</summary>
 
 #### 人：多功能驱散与控制技能
@@ -196,33 +195,35 @@
 
 #### 熊：群拉
 ##### K5熊
+![自爆熊参上！](https://s2.ax1x.com/2019/11/06/Mi9RBt.gif)
 ```lua
-#showtooltip [mod]拉姆斯登的闪电钉;献祭之油
+#showtooltip [mod]地精工兵炸药;献祭之油
 /equipslot 14 拉姆斯登的闪电钉
 /stopmacro [nocombat]
 /use 拉姆斯登的闪电钉
 /cancelaura 兽群领袖
-/cancelaura 狩猎突击
 /cast [form:1]巨熊形态
-/use [combat]献祭之油
+/use [mod]地精工兵炸药
+/use 献祭之油
 /cast 巨熊形态
 ```
 **说明**
 - 非战状态点击：装备「闪电钉」
-- 战斗状态点击：使用「闪电钉」和献祭之油
+- 战斗状态点击：使用「闪电钉」和献祭之油，按mod再追加使用地精工兵
 - 默认显示献祭之油数量，按mod查看闪电钉冷却情况
 
 #### 猫：群伤，与熊形态类似。
 ##### K5猫
 ```lua
-#showtooltip [mod]拉姆斯登的闪电钉;献祭之油
+#showtooltip [mod]地精工兵炸药;献祭之油
 /equipslot 14 拉姆斯登的闪电钉
 /stopmacro [nocombat]
 /use 拉姆斯登的闪电钉
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
 /cast [form:3]猎豹形态
-/use [combat]献祭之油
+/use [mod]地精工兵炸药
+/use 献祭之油
 /cast 猎豹形态
 ```
 
@@ -272,8 +273,8 @@
 </p>
 </details>
 
-### Key Q 变猫/潜行/猛虎毁灭/撕毁/熊形态下嘲讽、群嘲
-<details>
+### Key Q 快捷功能键位
+<details><summary>包含变猫/潜行/猛虎毁灭/撕毁/熊形态下嘲讽、群嘲</summary>
 
 ##### KQ
 ```lua
@@ -285,16 +286,17 @@
 ```
 
 **说明**
-- 集变猫，潜行，猛虎毁灭，撕毁，熊形态下嘲讽、群嘲于一身的多功能宏。基于本版一位大佬的分享，那个帖子一下子找不到了
+- 人形态变猫
+- 猫形态潜行，突袭，毁灭，撕碎
+- 熊形态嘲讽、群嘲
 - 注意：没学水栖形态的朋友，请把3全部改成2。
-- 熊形态下是低吼和挑战咆哮 <s>这个是外挂的，因为我zs的嘲讽是Q，已经习惯了。</s>
 </details>
 
-### Key E 变熊/冲锋/重击
-<details><summary>10/16更新：增加了下马和取消拯救</summary>
-<p>
-#### 人/熊：
+### Key E 快捷功能键位
+<details><summary>包括变熊/冲锋/重击/猫变身回能量/大蓝/符文</summary>
 
+#### 人、熊形态
+##### KE熊
 ```lua
 #showtooltip
 /dismount
@@ -312,25 +314,27 @@
 - 将重击混编入冲锋中，缺点是图标会只显示冲锋的，因此你可能需要另外做一个重击的CD监视
 
 #### 猫
+##### KE猫
 ```lua
 #showtooltip
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
-/use [mod:ctrl]滋补药剂;[mod:shift]黑暗符文;[mod:alt]特效法力药水
 /cast [form:3]猎豹形态
+/use [mod:shift]黑暗符文;[mod:alt]特效法力药水
 /cast 猎豹形态
 ```
 
 **说明：**
-- 发现自己猫形态下变熊会直接按鼠标滚轮 很少按E键。反而猫形态下变身骗能量是个更常见的需求，因此E键调整为骗能量。
-- 注意： 采用 `/cast [form:3]猎豹形态` 可以避免在GCD中进入人型。但是经测试，`/cancelaura`是不接受条件判断的，也就是说加不加`[form:x]`的条件都会执行cancelaura的操作。因此，最好的办法还是尽量避免GCD中使用变形宏。
+- 这个键位是一键变身回能量
 - 配合alt键，喝大蓝；配合shift键，嗑符文
+- 注意： 采用 `/cast [form:3]猎豹形态` 可以避免在GCD中进入人型。但是经测试，`/cancelaura`是不接受条件判断的，也就是说加不加`[form:x]`的条件都会执行cancelaura的操作。因此，最好的办法还是尽量避免GCD中使用变形宏。
 
-</p></details>
+</details>
 
 ### Key R 瞬发「仇恨与生存」调整技能
 <details><summary>包括回春(Rejuvenation，所以放R)，狂怒，狂暴回复，猛虎之怒，畏缩</summary>
 
+##### KR
 ```lua
 #showtooltip
 /cancelform [noform:1/3]
@@ -343,60 +347,69 @@
 - 人形态：回春术（瞬发回血）
 - 野兽形态：集成了多个瞬发的「仇恨与生存」调整技能，具体见下方表格
 
-|| 巨熊形态 | 猎豹形态 |
-|------|--------------|--------|
-| 默认：增加输出/仇恨   | 狂怒 | 猛虎之怒   |
-| mod键：增加生存 | 狂暴回复          | 畏缩    |
-
-
-
-- 熊：狂怒，mod键狂暴回复。狂怒是牺牲护甲获得怒气，狂暴回复则是牺牲怒气（仇恨）获得回血（生存）
-- 猫：
+|                     | 巨熊形态 | 猎豹形态 |
+|---------------------|----------|---------|
+| 默认：增加输出/仇恨   | 狂怒     | 猛虎之怒 |
+| mod键：增加生存      | 狂暴回复  | 畏缩    |
 
 这个宏其实可以拆开。因为宏的格子不够，就强行混编了
 </details>
 
-### Key F 保命技能/观察
-<details>
-人：战斗树皮/非战斗观察
+### Key F 保命技能/跟随+观察
+<details> <summary>包括树皮术，熊磕大红/糖</summary>
 
+#### 人型
+##### KF人
 ```lua
-#showtooltip
+#showtooltip 树皮术
 /target [@mouseover,help,nocombat]
+/f
 /ins
-/cast [combat]树皮术
+/cast [combat][mod]树皮术
 ```
+**说明：**
+- 非战斗状态指向友方目标可以进行「跟随」「观察」（看装备、荣誉等）
+- 战斗状态或者按mod键，施放树皮
 
-熊：无缝嗑药
+#### 熊
+##### KF熊
 ```lua
 #showtooltip 特效治疗药水
+/target [@mouseover,help,nocombat]
+/ins
+/stopmacro [nocombat]
 /cancelaura 兽群领袖
-/cancelaura 狩猎突击
 /cast [form:1] 巨熊形态
-/use 特效治疗石
-/use [@player]魂能之遁
-/use 特效治疗药水
+/use [@player,mod]魂能之遁
+/use [mod]特效治疗石
+/click ElvUI_Bar3Button1
 /cast 巨熊形态
 ```
-这样会同时使用三个物品，请根据实际情况调整。
+**说明：**
+- 非战斗状态指向友方目标可以进行「跟随」「观察」（看装备、荣誉等）
+- 默认磕大红，按mod键再追加使用糖、开闪避（三个一起用）
+- ```/click ElvUI_Bar3Button1``` 是方便调整使用的药水。这个位置一般放置大红。实际效果跟```/use 特效治疗药水``` 是等价的。
 
-猫：畏缩。
+#### 猫：急奔
+
 </details>
 
-### Key T 饰品/武器
+### Key T 饰品
 <details><summary>Trinket，所以放T</summary>
 
 ```lua
 #showtooltip
-/use [mod]16;14
+/use [mod]13;14
 ```
-13=上饰品；14=下饰品；16=主手武器
+**说明：** 13=上饰品；14=下饰品
+
 </details>
 
-### Key G 缠绕根须/自然之握/交易/熊：地精工兵炸药/猫：急奔
-<details>
-人：缠绕根须/自然之握/交易
+### Key G 功能键位
+<details><summary>包括缠绕根须/自然之握/交易/地精工兵炸药</summary>
 
+#### 人型：缠绕根须/自然之握/交易
+##### KG人
 ```lua
 #showtooltip [mod]自然之握;纠缠根须
 /cancelform
@@ -405,19 +418,34 @@
 /cast [mod,outdoors]自然之握; [harm,outdoors]纠缠根须(等级 1)
 ```
 
-熊：神技不解释。不是工程的可以自由安排。 加了mod和combat条件防止误触。
-![Mi9RBt.gif](https://s2.ax1x.com/2019/11/06/Mi9RBt.gif)
+#### 熊、猫：常用战斗药剂
+##### KG熊
 ```lua
-#showtooltip 地精工兵炸药
-/stopmacro [nomod][nocombat]
+#showtooltip [mod:shift]强效石盾药剂;[mod:alt]滋补药剂;自由行动药剂
+/target [@mouseover,help,nocombat]
+/trade
+/stopmacro [nocombat]
 /cancelaura 兽群领袖
-/cancelaura 狩猎突击
 /cast [form:1] 巨熊形态
-/use 地精工兵炸药
+/use [mod:shift]强效石盾药剂;[mod:alt]滋补药剂;自由行动药剂
 /cast 巨熊形态
 ```
 
-猫：急奔
+##### KG猫
+```lua
+#showtooltip [mod:shift]强效石盾药剂;[mod:alt]滋补药剂;自由行动药剂
+/target [@mouseover,help,nocombat]
+/trade
+/stopmacro [nocombat]
+/cancelaura 兽群领袖
+/cast [form:3]猎豹形态
+/use [mod:shift]强效石盾药剂;[mod:alt]滋补药剂;自由行动药剂
+/cast 猎豹形态
+```
+**说明：**
+- 非战斗状态指向友方目标可以进行「交易」
+- 战斗状态服用各类功能性药剂：默认自由行动，alt键滋补，shift键石盾
+
 </details>
 
 ### 吃喝/旅行/变身相关
@@ -425,12 +453,21 @@
 
 #### Key H 影遁吃喝
 ```lua
-#showtooltip
+#showtooltip [combat]厚符文布绷带;[mod]嫩狼肉排;魔法晶水
 /cancelform
+/use [mod]黑标美味朗姆酒;[combat,nomod]厚符文布绷带
+/stopmacro [combat]
 /use [mod]嫩狼肉排;魔法晶水
+/use 魔法苏打水
+/use 魔法甜面包
+/use 晨露酒
 /cast [nomod]影遁
 ```
-默认只喝水，需要食物buff的shift+H，然后再按一次H可以实现隐身吃喝
+**说明：**
+- 非战斗状态吃喝，默认只喝水，需要食物buff的shift+H，然后再按一次H可以实现隐身吃喝
+- 按照大水>小水>晨露酒的优先级喝。有大水喝大水，没大水自动按优先级往下找
+- 战斗状态打绷带
+- 本宏适合于任何职业
 
 #### Key Z 下马/变回人型/影遁
 ```lua
@@ -440,22 +477,12 @@
 /cast [mod:shift]影遁
 ```
 
-#### M3 变猫变熊
+#### M3 快速变形
 (M3是按下鼠标滚轮)
-方便变猫版，主要练级用。直接按变猫；shift按变猫急奔；alt按变熊。
-```lua
-#showtooltips 
-/dismount
-/cancelaura 兽群领袖
-/cancelaura 狩猎突击
-/cast [form:1]巨熊形态;[form:2]水栖形态;[form:3]猎豹形态;[form:4]旅行形态
-/cast [mod:alt]巨熊形态;[mod:shift][]猎豹形态
-/cast [mod:shift]急奔
-```
 
-方便变熊版，满级后熊T可以调整成这个：直接按变熊；alt:变猫，shift按变猫急奔；ctrl变猫潜行。
+##### M3
 ```lua
-#showtooltips [mod:ctrl]潜行;[mod:shift]急奔;[mod:alt]猎豹形态; 巨熊形态
+#showtooltips [mod:ctrl]潜行;[mod:shift]急奔;[mod:alt]猎豹形态;巨熊形态
 /dismount
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
@@ -464,12 +491,15 @@
 /cast [mod:shift]急奔
 /cast [mod:ctrl]潜行
 ```
-骗能量，解控都很好用
+**说明：**
+- 任何状态下进入指定状态。骑马时，可能需要按两下
+- 默认变熊；按alt变猫；按shift变猫急奔；按ctrl变猫潜行
 
 #### M5 旅行
 (M5是鼠标前进键)
 ```lua
 #showtooltip
+/dismount
 /cancelform
 /cast [mod:shift,noswimming]XXXX缰绳; [mod:alt,noswimming]达图尔的变形魔棒; [swimming]水栖形态;旅行形态
 ```
@@ -591,3 +621,5 @@
 10/16更新：经过几个团本磨合之后更新了几个宏，包括下马，取消拯救等。更好地适应60级需求。
 
 10/24更新：从nga搬迁至github，全文修订了一遍。
+
+12/8 更新：调整优化多个宏，更适合后期游戏需要
