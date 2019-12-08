@@ -195,7 +195,7 @@
 
 #### 熊：群拉
 ##### K5熊
-![自爆熊参上！](https://s2.ax1x.com/2019/11/06/Mi9RBt.gif)
+<img src=https://s2.ax1x.com/2019/11/06/Mi9RBt.gif></img>
 ```lua
 #showtooltip [mod]地精工兵炸药;献祭之油
 /equipslot 14 拉姆斯登的闪电钉
