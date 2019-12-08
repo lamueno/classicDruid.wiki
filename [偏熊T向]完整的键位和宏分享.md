@@ -65,9 +65,10 @@
 再加上鼠标M3，M5
 </details>
 
-### Key 1 buff和远程：野性印记/荆棘术/精灵之火/精灵之火（野性）/清晰预兆
-<details>
+### Key 1 Buff和远程瞬发技能
+<details><summary>包含野性印记/荆棘术/精灵之火/精灵之火（野性）/清晰预兆</summary>
 
+##### K1
 ```lua
 #showtooltip
 /cancelform [@mouseover,help,nocombat][noexists,nocombat][mod,harm]
@@ -89,32 +90,37 @@
 主要是防止误触，导致战斗中站起来。而且一般战斗中也不会去补爪子和荆棘术
 </details>
 
-### Key 2 主要技能：触/槌击/爪击/扫击
-<details>
+### Key 2 主要技能
+<details><summary>包含触/槌击/爪击/扫击</summary>
 
 #### 人型
+##### K2人
 ```lua
 #showtooltip
+/dismount
+/stand
 /stopcasting
-/cast [@mouseover,mod,help,nodead][mod,help,nodead][mod,@targettarget,help,nodead][mod]治疗之触;[@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][]治疗之触(等级 7)
+/cast [@mouseover,mod,help,nodead][mod,help,nodead][mod,@targettarget,help,nodead][mod]治疗之触(等级 7);[@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][]治疗之触(等级 4)
 ```
-**说明：** 治疗之触，默认7级触，mod键顶级触。 可以根据需求进一步细化
+**说明：** 
+- 治疗之触，默认4级触，mod键7级触。可以根据实际情况修改
+- 标准的治疗宏，施放顺序为：鼠标指向>友善目标>目标的友善目标>默认（自身）
 
-#### 迅捷大触
+##### K2人（迅捷版）
 纯熊是没有迅捷的，但是很多奶熊问到这个
-
 ```
 #showtooltip
 /dismount
 /stand
 /stopcasting
 /use [mod]自然迅捷
-/use [@mouseover,mod,help,nodead][mod,help,nodead][mod,@targettarget,help,nodead][mod]治疗之触;[@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][]治疗之触(等级 7)
+/use [@mouseover,mod,help,nodead][mod,help,nodead][mod,@targettarget,help,nodead][mod]治疗之触;[@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][]治疗之触(等级 4)
 ```
-**说明：** 直接按读7级触，按mod键迅捷+大触
+**说明：**
+- 与前面一个不同的是，mod键迅捷大触。
 
-#### 熊猫
-
+#### 熊、猫形态
+##### K2野
 ```lua
 #showtooltip
 /cancelaura [form:1]强效拯救祝福
@@ -122,54 +128,60 @@
 /cast [mod,form:3]扫击; [form:3]爪击;[form:1]槌击
 /cast [form:1]精灵之火（野性）
 ```
-**说明：** 熊形态可以自动取消拯救祝福。
+**说明：**
+- 熊形态可以自动取消拯救祝福
+- 熊形态绑定野火，保证卡cd施放。
 
 </details>
 
-### Key 3 主要技能:愈合/挥击/凶猛撕咬/猛虎之怒
-<details>
+### Key 3 主要技能
+<details><summary>包含愈合/挥击/凶猛撕咬</summary>
+
 #### 人：愈合
+#### K3人
 ```lua
 #showtooltip
+/dismount
+/stand
+/stopcasting
 /cancelform
-/cast [@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][] 愈合
+/cast [@mouseover,help] [help] [@targettarget,help] [] 愈合
 ```
-**说明：** 优先级为：鼠标指向>友方的目标>友方的目标目标>默认(自身)
+**说明：**
+- 标准的治疗宏，施放顺序为：鼠标指向>友善目标>目标的友善目标>默认（自身）
 
-#### 猫：凶猛撕咬/猛虎之怒。
-```lua
-#showtooltip
-/startattack
-/cast [mod] 猛虎之怒; 凶猛撕咬
-```
-**说明：** 这个设计的考虑是能高星凶猛就凶猛，来不及就直接猛虎。
-
+#### 猫：凶猛撕咬
 #### 熊：挥击
 </details>
 
-### Key 4 主要技能:飓风/宁静/挫志咆哮/撕扯
-<details>
+### Key 4 辅助技能
+<details><summary>包含飓风/宁静/挫志咆哮/撕扯</summary>
 
 #### 人：飓风/宁静
-
+##### K4人
 ```lua
 #showtooltip
+/dismount
+/stand
+/stopcasting [nochanneling]
 /cast [mod:alt]宁静;[mod:shift]飓风;飓风(等级 1)
 ```
 **说明：** 这个设计是偶尔用来树皮+飓风开怪，1级就够
 
 #### 猫：撕扯
-
 #### 熊：挫志咆哮
 </details>
 
 ### Key 5 驱散、控制、群伤：
-<details>
+<details><summary>包含解除诅咒/驱毒术/复生/休眠/安抚动物/献祭之油/闪电钉</summary>
 
-#### 人：多功能驱散与控制技能：解除诅咒/驱毒术/复生/休眠/安抚动物/献祭之油/闪电钉
-
+#### 人：多功能驱散与控制技能
+##### K5人
 ```lua
 #showtooltip
+/dismount
+/stand
+/stopcasting
 /cast [mod,@mouseover,harm,nodead]安抚动物; [@mouseover,harm,nodead]休眠;[@mouseover,help,dead][help,dead][help,mod:shift]复生; [mod,@mouseover,help,nodead][mod:alt]驱毒术; [@mouseover,help,nodead][]解除诅咒
 ```
 **说明：** 
@@ -181,9 +193,9 @@
 | 目标死亡/shift键 | 复生          | n/a    |
 
 - 单独设计shift键进行战复是因为有时候目标已经释放，处于「不死不活」的状态。因此需要强制使用复生。
-- 取消了cancelform 实战中很少需要站起来放这些技能
 
 #### 熊：群拉
+##### K5熊
 ```lua
 #showtooltip [mod]拉姆斯登的闪电钉;献祭之油
 /equipslot 14 拉姆斯登的闪电钉
@@ -201,6 +213,7 @@
 - 默认显示献祭之油数量，按mod查看闪电钉冷却情况
 
 #### 猫：群伤，与熊形态类似。
+##### K5猫
 ```lua
 #showtooltip [mod]拉姆斯登的闪电钉;献祭之油
 /equipslot 14 拉姆斯登的闪电钉
@@ -262,11 +275,13 @@
 ### Key Q 变猫/潜行/猛虎毁灭/撕毁/熊形态下嘲讽、群嘲
 <details>
 
+##### KQ
 ```lua
 #showtooltip
+/dismount
 /cancelform [noform:1/3]
 /cast [mod,form:1]挑战咆哮; [form:1] 低吼
-/cast [form:3,nostealth,combat] 撕碎; [stealth,harm,nodead,exists]毁灭; [form:3,nocombat] 潜行; [noform:3] 猎豹形态
+/cast [form:3,nostealth,combat] 撕碎; [mod,stealth,harm,nodead]突袭; [stealth,harm,nodead]毁灭; [form:3,nocombat] 潜行; [noform:3] 猎豹形态
 ```
 
 **说明**
@@ -283,12 +298,11 @@
 ```lua
 #showtooltip
 /dismount
-/cancelaura 兽群领袖
 /cancelaura 强效拯救祝福
 /cancelform [noform:1]
 /target [@mouseover, harm, nodead]
-/cast [form:1,@mouseover, harm, nodead] [form:1] 野性冲锋;[noform:1] 巨熊形态
-/cast [form:1,combat]重击
+/cast [form:1, @mouseover, harm, nodead] [form:1] 野性冲锋; [noform:1] 巨熊形态
+/cast [form:1,combat] 重击
 ```
 
 **说明**
@@ -299,30 +313,45 @@
 
 #### 猫
 ```lua
-#showtooltips
+#showtooltip
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
+/use [mod:ctrl]滋补药剂;[mod:shift]黑暗符文;[mod:alt]特效法力药水
 /cast [form:3]猎豹形态
 /cast 猎豹形态
 ```
+
 **说明：**
 - 发现自己猫形态下变熊会直接按鼠标滚轮 很少按E键。反而猫形态下变身骗能量是个更常见的需求，因此E键调整为骗能量。
 - 注意： 采用 `/cast [form:3]猎豹形态` 可以避免在GCD中进入人型。但是经测试，`/cancelaura`是不接受条件判断的，也就是说加不加`[form:x]`的条件都会执行cancelaura的操作。因此，最好的办法还是尽量避免GCD中使用变形宏。
+- 配合alt键，喝大蓝；配合shift键，嗑符文
 
 </p></details>
 
-### Key R 非熊形态回春/熊形态狂怒、狂暴回复
-<details><summary>(Rejuvenation，所以放R)</summary>
+### Key R 瞬发「仇恨与生存」调整技能
+<details><summary>包括回春(Rejuvenation，所以放R)，狂怒，狂暴回复，猛虎之怒，畏缩</summary>
 
 ```lua
 #showtooltip
-/cancelform [noform:1]
-/cast [mod,form:1]狂暴回复;[form:1]狂怒
+/cancelform [noform:1/3]
+/cast [mod,form:1]狂暴回复;[form:1]狂怒;[mod,form:3]畏缩;[form:3]猛虎之怒
 /stopmacro [form:1]
 /cast [@mouseover,help,nodead][help,nodead][@targettarget,help,nodead][]回春术
 ```
 
-熊：狂怒。这样设计主要是防止误触。<s>T需要的是怒气，不是血！</s>
+**说明：**
+- 人形态：回春术（瞬发回血）
+- 野兽形态：集成了多个瞬发的「仇恨与生存」调整技能，具体见下方表格
+
+|| 巨熊形态 | 猎豹形态 |
+|------|--------------|--------|
+| 默认：增加输出/仇恨   | 狂怒 | 猛虎之怒   |
+| mod键：增加生存 | 狂暴回复          | 畏缩    |
+
+
+
+- 熊：狂怒，mod键狂暴回复。狂怒是牺牲护甲获得怒气，狂暴回复则是牺牲怒气（仇恨）获得回血（生存）
+- 猫：
 
 这个宏其实可以拆开。因为宏的格子不够，就强行混编了
 </details>
@@ -415,7 +444,7 @@
 (M3是按下鼠标滚轮)
 方便变猫版，主要练级用。直接按变猫；shift按变猫急奔；alt按变熊。
 ```lua
-#showtooltips
+#showtooltips 
 /dismount
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
@@ -426,7 +455,7 @@
 
 方便变熊版，满级后熊T可以调整成这个：直接按变熊；alt:变猫，shift按变猫急奔；ctrl变猫潜行。
 ```lua
-#showtooltips
+#showtooltips [mod:ctrl]潜行;[mod:shift]急奔;[mod:alt]猎豹形态; 巨熊形态
 /dismount
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
