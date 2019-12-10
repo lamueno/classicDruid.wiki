@@ -140,15 +140,18 @@
 #### 熊、猫形态
 ##### K2野
 ```lua
-#showtooltip
+#showtooltip [mod:shift]手动惩戒器;[mod:alt,form:3]扫击;[form:3]爪击;[form:1]槌击
 /cancelaura [form:1]强效拯救祝福
+/click [mod:shift]ElvUI_Bar2Button1
 /startattack
-/cast [mod,form:3]扫击; [form:3]爪击;[form:1]槌击
+/cast [mod:alt,form:3]扫击;[form:3]爪击;[form:1]槌击
 /cast [form:1]精灵之火（野性）
 ```
 **说明：**
-- 熊形态可以自动取消拯救祝福
-- 熊形态绑定野火，保证卡cd施放。
+- 熊形态槌击。同时绑定野火，保证卡cd施放
+- 熊形态自动取消拯救祝福
+- 猫形态爪击，按mod键扫击
+- 按shift使用「手动惩戒器」。这里`ElvUI_Bar2Button1`是指动作条2按钮1，内容是从背包拖出来的惩戒器按钮，可以自动实现装备、使用、用尽换下一根的操作。
 
 </details>
 
@@ -167,8 +170,14 @@
 ```
 **说明：** 标准的治疗宏，施放顺序为：鼠标指向>友善目标>目标的友善目标>默认（自身）
 
-#### 猫：凶猛撕咬
-#### 熊：挥击
+#### 猫：扫击，凶猛撕咬
+##### K3野
+```lua
+#showtooltip
+/startattack
+/cast [mod,form:3]扫击;[form:3]凶猛撕咬;[form:1]挥击
+```
+
 </details>
 
 ### Key 4 辅助技能
@@ -334,7 +343,7 @@
 #### 猫
 ##### KE猫
 ```lua
-#showtooltip
+#showtooltip [mod:shift]黑暗符文;[mod:alt]特效法力药水;猎豹形态
 /cancelaura 兽群领袖
 /cancelaura 狩猎突击
 /cast [form:3]猎豹形态
