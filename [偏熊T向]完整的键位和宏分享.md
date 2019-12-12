@@ -286,14 +286,14 @@
 原理跟抢怪宏一样，方便调整快速激活目标。具体就不赘述了，<s>可以翻阅160-183楼的讨论。</s>
 
 ```lua
-/run local s,b=UnitName("target") or "","ElvUI_Bar4Button";EditMacro("激活",nil,nil,string.format("/click [mod]%s8\n/stopmacro [mod]\n/cancelform\n/target [harm][noexists]%s\n/cast [mod:alt,@player][]激活\n/targetlastenemy",b,s),1,1)
+/run local s=UnitName("target") or "";EditMacro("激活",nil,nil,"/click [mod]ElvUI_Bar4Button8\n/stopmacro [mod]\n/cancelform\n/tar [harm][noexists]"..s.."\n/cast [mod:alt,@player][]激活")
 /p 已设定>> %t <<为[激活]目标
 ```
 
 #### 高级密语版
 超过256字符，需要配合类似MacroToolkit一类的插件使用。
 ```
-/run local s,b=UnitName("target") or "","ElvUI_Bar4Button";EditMacro("激活",nil,nil,string.format("/click [mod]%s8\n/stopmacro [mod]\n/cancelform\n/target [harm][noexists]%s\n/cast [mod:alt,@player][]激活\n/run local n,s=UnitName(\"target\"),\"给你激活了！暂停施法享受400%%回蓝吧！\" if n~=UnitName(\"player\")then SendChatMessage(s,\"whisper\",nil,n)end",b,s),1,1)
+/run local s=UnitName("target") or "";EditMacro("激活",nil,nil,"/click [mod]ElvUI_Bar4Button8\n/stopmacro [mod]\n/cancelform\n/tar [harm][noexists]"..s.."\n/cast [mod:alt,@player][]激活\n/run local s=UnitName(\"target\")if n~=UnitName(\"player\")then SendChatMessage(\""..s.."\",\"whisper\",nil,\"给你激活了！暂停施法享受400%回蓝吧！\")end")
 /p 已设定>> %t <<为[激活]目标
 ```
 
