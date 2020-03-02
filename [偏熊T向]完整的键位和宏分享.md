@@ -3,6 +3,9 @@
 ### 变形BUG问题整理
 <details><summary>目前已知存在的bug有：</summary>
 
+
+**「猛兽攻击」「兽群领袖」消失bug已经修复，无需再变形宏中手动取消这两个光环**
+
 1. 快速变猫(包括用宏，和快速手点)会导致'猛兽攻击'天赋的AP加成消失，变熊似乎没有这个问题。
 2. 与1相同，快速变猫、快速变熊会导致'兽群领袖'buff消失。
 
@@ -228,7 +231,6 @@
 /equipslot 14 拉姆斯登的闪电钉
 /stopmacro [nocombat]
 /use 拉姆斯登的闪电钉
-/cancelaura 兽群领袖
 /cast [form:1]巨熊形态
 /use [mod]地精工兵炸药
 /use 献祭之油
@@ -246,8 +248,6 @@
 /equipslot 14 拉姆斯登的闪电钉
 /stopmacro [nocombat]
 /use 拉姆斯登的闪电钉
-/cancelaura 兽群领袖
-/cancelaura 狩猎突击
 /cast [form:3]猎豹形态
 /use [mod]地精工兵炸药
 /use 献祭之油
@@ -344,8 +344,6 @@
 ##### KE猫
 ```lua
 #showtooltip [mod:shift]黑暗符文;[mod:alt]特效法力药水;猎豹形态
-/cancelaura 兽群领袖
-/cancelaura 狩猎突击
 /cast [form:3]猎豹形态
 /use [mod:shift]黑暗符文;[mod:alt]特效法力药水
 /cast 猎豹形态
@@ -405,7 +403,6 @@
 /target [@mouseover,help,nocombat]
 /ins
 /stopmacro [nocombat]
-/cancelaura 兽群领袖
 /cast [form:1] 巨熊形态
 /use [@player,mod]魂能之遁
 /use [mod]特效治疗石
@@ -452,7 +449,6 @@
 /target [@mouseover,help,nocombat]
 /trade
 /stopmacro [nocombat]
-/cancelaura 兽群领袖
 /cast [form:1] 巨熊形态
 /use [mod:shift]强效石盾药剂;[mod:alt]滋补药剂;自由行动药剂
 /cast 巨熊形态
@@ -464,7 +460,6 @@
 /target [@mouseover,help,nocombat]
 /trade
 /stopmacro [nocombat]
-/cancelaura 兽群领袖
 /cast [form:3]猎豹形态
 /use [mod:shift]强效石盾药剂;[mod:alt]滋补药剂;自由行动药剂
 /cast 猎豹形态
@@ -511,8 +506,6 @@
 ```lua
 #showtooltips [mod:ctrl]潜行;[mod:shift]急奔;[mod:alt]猎豹形态;巨熊形态
 /dismount
-/cancelaura 兽群领袖
-/cancelaura 狩猎突击
 /cast [form:1]巨熊形态;[form:2]水栖形态;[form:3]猎豹形态;[form:4]旅行形态
 /cast [mod]猎豹形态; 巨熊形态
 /cast [mod:shift]急奔
