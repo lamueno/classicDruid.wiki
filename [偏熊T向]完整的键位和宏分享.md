@@ -147,18 +147,18 @@
 #### 熊、猫形态
 ##### K2野
 ```lua
-#showtooltip [mod:shift]手动惩戒器;[mod:alt,form:3]扫击;[form:3]爪击;[form:1]槌击
+#showtooltip [mod]手动惩戒器;[form:3]爪击;[form:1]槌击
 /cancelaura [form:1]强效拯救祝福
 /click [mod:shift]ElvUI_Bar2Button1
 /startattack
-/cast [mod:alt,form:3]扫击;[form:3]爪击;[form:1]槌击
+/use [form:3]爪击;[form:1]槌击
 /cast [form:1]精灵之火（野性）
 ```
 **说明：**
 - 熊形态槌击。同时绑定野火，保证卡cd施放
 - 熊形态自动取消拯救祝福
-- 猫形态爪击，按mod键扫击
-- 按shift使用「手动惩戒器」。这里`ElvUI_Bar2Button1`是指动作条2按钮1，内容是从背包拖出来的惩戒器按钮，可以自动实现装备、使用、用尽换下一根的操作。
+- 猫形态爪击
+- 按mod装绑/使用「手动惩戒器」。这里`ElvUI_Bar2Button1`是指动作条2按钮1，内容是从背包拖出来的惩戒器按钮，可以自动实现装备、使用、用尽换下一根的操作。
 
 </details>
 
@@ -231,30 +231,25 @@
 ##### K5熊
 <img src=https://s2.ax1x.com/2019/11/06/Mi9RBt.gif></img>
 ```lua
-#showtooltip [mod]地精工兵炸药;献祭之油
+#showtooltip [mod:alt]地精工兵炸药;[mod:shift]爆炸水晶;献祭之油
 /equipslot 14 拉姆斯登的闪电钉
 /stopmacro [nocombat]
 /use 拉姆斯登的闪电钉
 /cast [form:1]巨熊形态
-/use [mod]地精工兵炸药
-/use 献祭之油
+/use [mod:alt]地精工兵炸药;[mod:shift,@cursor]爆炸水晶;献祭之油
 /cast 巨熊形态
 ```
 **说明**
 - 非战状态点击：装备「闪电钉」
-- 战斗状态点击：使用「闪电钉」和献祭之油，按mod再追加使用地精工兵
-- 默认显示献祭之油数量，按mod查看闪电钉冷却情况
+- 战斗状态点击：使用「闪电钉」，再根据mod键情况，分别追加使用献祭之油，地精工兵，爆炸水晶
+- 爆炸水晶为鼠标指向地点
 
 #### 猫：群伤，与熊形态类似。
 ##### K5猫
 ```lua
-#showtooltip [mod]地精工兵炸药;献祭之油
-/equipslot 14 拉姆斯登的闪电钉
-/stopmacro [nocombat]
-/use 拉姆斯登的闪电钉
+#showtooltip [mod:alt]地精工兵炸药;[mod:shift]爆炸水晶;魂能之速
 /cast [form:3]猎豹形态
-/use [mod]地精工兵炸药
-/use 献祭之油
+/use [mod:alt]地精工兵炸药;[mod:shift,@cursor]爆炸水晶;魂能之速
 /cast 猎豹形态
 ```
 
@@ -282,7 +277,7 @@
 #showtooltip
 /cancelform
 /cast [mod:alt,@player][]激活
-/run local n,s=UnitName("target"),"给你激活了！ 暂停施法快速回蓝吧" if n~=UnitName("player") then SendChatMessage(s,"whisper",nil,n) end
+/run local n,s=UnitName("target"),"给你激活了！暂停施法享受400%回蓝吧！" if n~=UnitName("player") then SendChatMessage(s,"whisper",nil,n) end
 ```
 
 #### 高级版
@@ -297,7 +292,7 @@
 #### 高级密语版
 超过256字符，需要配合类似MacroToolkit一类的插件使用。
 ```
-/run local s=UnitName("target") or "";EditMacro("激活",nil,nil,"/click [mod]ElvUI_Bar4Button8\n/stopmacro [mod]\n/cancelform\n/tar [harm][noexists]"..s.."\n/cast [mod:alt,@player][]激活\n/run local s=UnitName(\"target\")if n~=UnitName(\"player\")then SendChatMessage(\""..s.."\",\"whisper\",nil,\"给你激活了！暂停施法享受400%回蓝吧！\")end")
+/run local s=UnitName("target") or "";EditMacro("K6",nil,nil,"/click [mod]ElvUI_Bar4Button8\n/stopmacro [mod]\n/cancelform\n/tar [harm][noexists]"..s.."\n/cast [mod:alt,@player][]激活\n/run local s=UnitName(\"target\")if s~=UnitName(\"player\")then SendChatMessage(\"给你激活了！暂停施法享受400%回蓝吧！\",\"whisper\",nil,s)end")
 /p 已设定>> %t <<为[激活]目标
 ```
 
@@ -403,9 +398,10 @@
 #### 熊
 ##### KF熊
 ```lua
-#showtooltip 特效治疗药水
+#showtooltip [mod]特效治疗石;特效治疗药水
 /target [@mouseover,help,nocombat]
 /ins
+/f
 /stopmacro [nocombat]
 /cast [form:1] 巨熊形态
 /use [@player,mod]魂能之遁
@@ -434,7 +430,7 @@
 </details>
 
 ### Key G 功能键位
-<details><summary>包括缠绕根须/自然之握/交易/地精工兵炸药</summary>
+<details><summary>包括缠绕根须/自然之握/交易/各类药剂</summary>
 
 #### 人型：缠绕根须/自然之握/交易
 ##### KG人
