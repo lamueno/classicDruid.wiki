@@ -48,7 +48,7 @@
 几个增加AP，增加爆击的天赋也不必考虑，它们相当于加一件装备，不会影响模型
 
 ### 攻速
-
+[Attack Speed](https://vanilla-wow.fandom.com/wiki/Attack_speed)
 
 ### 普攻dps与dph
 ``普攻dps=基础普攻dps+额外AP/14``
