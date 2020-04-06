@@ -329,6 +329,7 @@
 /cancelaura 强效拯救祝福
 /cancelform [noform:1]
 /target [@mouseover, harm, nodead]
+/cast [mod:shift]自由行动药剂;[mod]强效石盾药水
 /cast [form:1, @mouseover, harm, nodead] [form:1] 野性冲锋; [noform:1] 巨熊形态
 /cast [form:1,combat] 重击
 ```
@@ -389,7 +390,7 @@
 /target [@mouseover,help,nocombat]
 /f
 /ins
-/cast [combat][mod]树皮术
+/cast [nohelp][combat]树皮术
 ```
 **说明：**
 - 非战斗状态指向友方目标可以进行「跟随」「观察」（看装备、荣誉等）
@@ -398,14 +399,13 @@
 #### 熊
 ##### KF熊
 ```lua
-#showtooltip [mod]特效治疗石;特效治疗药水
+#showtooltip [mod]鞭根块茎;特效治疗药水
 /target [@mouseover,help,nocombat]
 /ins
 /f
 /stopmacro [nocombat]
 /cast [form:1] 巨熊形态
-/use [@player,mod]魂能之遁
-/use [mod]特效治疗石
+/use [mod]ElvUI_Bar3Button3
 /click ElvUI_Bar3Button1
 /cast 巨熊形态
 ```
@@ -413,6 +413,7 @@
 - 非战斗状态指向友方目标可以进行「跟随」「观察」（看装备、荣誉等）
 - 默认磕大红，按mod键再追加使用糖、开闪避（三个一起用）
 - ```/click ElvUI_Bar3Button1``` 是方便调整使用的药水。这个位置一般放置大红。实际效果跟```/use 特效治疗药水``` 是等价的。
+- ```/click ElvUI_Bar3Button3``` 一般放置糖或者萝卜。
 
 #### 猫：急奔
 
@@ -445,28 +446,28 @@
 #### 熊、猫：常用战斗药剂
 ##### KG熊
 ```lua
-#showtooltip [mod:shift]强效石盾药剂;[mod:alt]滋补药剂;自由行动药剂
+#showtooltip [mod:alt]滋补药剂;魂能之遁
 /target [@mouseover,help,nocombat]
 /trade
 /stopmacro [nocombat]
 /cast [form:1] 巨熊形态
-/use [mod:shift]强效石盾药剂;[mod:alt]滋补药剂;自由行动药剂
+/use [mod:alt]滋补药剂; [@player,mod]魂能之遁
 /cast 巨熊形态
 ```
 
 ##### KG猫
 ```lua
-#showtooltip [mod:shift]强效石盾药剂;[mod:alt]滋补药剂;自由行动药剂
+#showtooltip [mod:alt]滋补药剂;自由行动药剂
 /target [@mouseover,help,nocombat]
 /trade
 /stopmacro [nocombat]
 /cast [form:3]猎豹形态
-/use [mod:shift]强效石盾药剂;[mod:alt]滋补药剂;自由行动药剂
+/use [mod:alt]滋补药剂;自由行动药剂
 /cast 猎豹形态
 ```
 **说明：**
 - 非战斗状态指向友方目标可以进行「交易」
-- 战斗状态服用各类功能性药剂：默认自由行动，alt键滋补，shift键石盾
+- 战斗状态服用各类功能性药剂：默认自由行动，alt键滋补
 
 </details>
 
