@@ -525,6 +525,12 @@
 /cast [mod:shift,noswimming]XXXX缰绳; [mod:alt,noswimming]达图尔的变形魔棒; [swimming]水栖形态;旅行形态
 ```
 
+</details>
+
+
+### 其他杂项：锁怪/讨水/讨buff/OOM/炉石/卡稀有(杰德)
+<details><summary>这些可以不绑定快捷键</summary>
+
 #### Key Y 独家抢怪/锁人宏
 **简易版**
 ```lua
@@ -567,12 +573,6 @@
 ```
 增加的功能是，如果你选中了一个目标，那么就会锁定同名怪；如果当前没有目标，那就自动选中并标记最近的怪。
 
-</details>
-
-
-### 其他杂项：讨水/OOM/炉石/卡稀有(杰德)
-<details><summary>这些可以不绑定快捷键</summary>
-
 #### 乖巧讨水
 ```lua
 /run local n,s,l=UnitName("target"),GetItemInfo(8079);if IsModifierKeyDown()then s="愿艾露恩与你同在！" else s=string.format("伟大的法师%s, 请给一点%s喝吧，谢谢！",n,l)end SendChatMessage(s,"whisper",nil,n)
@@ -587,6 +587,11 @@
 /e 正静静地看着%t
 ```
 
+#### 讨buff
+力量祝福和战斗怒吼带来的AP收益相当可观
+```lua
+/run local d,n,c,i,p={["战士"]="战斗怒吼",["圣骑士"]="力量祝福"},UnitName("target"),UnitClass("target"),UnitInRaid("player");if (i and d[c]) then p=select(3,GetRaidRosterInfo(i));SendChatMessage(string.format("伟大的%s%s, 能给%s队野德刷个%s吗，谢谢！",c,n,p,d[c]),"whisper",nil,n)end
+```
 
 #### OOM
 ```lua
