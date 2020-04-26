@@ -415,6 +415,7 @@
 - ```/click ElvUI_Bar3Button1``` 是方便调整使用的药水。这个位置一般放置大红。实际效果跟```/use 特效治疗药水``` 是等价的。
 - ```/click ElvUI_Bar3Button3``` 一般放置糖或者萝卜。
 - ElvUI_Bar3Button1是ElvUI的动作条3的第一个按钮。如果是用暴雪默认动作条可以参考[《考格威尔(Cogwheel's)宏命令完全指南》](https://nga.178.com/read.php?tid=1858624)
+
 | 代码                      | 动作条   | 
 |---------------------------|----------|
 | ActionButton#             | 主动作栏  |
