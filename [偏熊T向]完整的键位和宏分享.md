@@ -405,7 +405,7 @@
 /f
 /stopmacro [nocombat]
 /cast [form:1] 巨熊形态
-/use [mod]ElvUI_Bar3Button3
+/click [mod]ElvUI_Bar3Button3
 /click ElvUI_Bar3Button1
 /cast 巨熊形态
 ```
@@ -414,6 +414,17 @@
 - 默认磕大红，按mod键再追加使用糖、开闪避（三个一起用）
 - ```/click ElvUI_Bar3Button1``` 是方便调整使用的药水。这个位置一般放置大红。实际效果跟```/use 特效治疗药水``` 是等价的。
 - ```/click ElvUI_Bar3Button3``` 一般放置糖或者萝卜。
+- ElvUI_Bar3Button1是ElvUI的动作条3的第一个按钮。如果是用暴雪默认动作条可以参考[《考格威尔(Cogwheel's)宏命令完全指南》](https://nga.178.com/read.php?tid=1858624)
+| 代码                      | 动作条   | 
+|---------------------------|----------|
+| ActionButton#             | 主动作栏  |
+|MultiBarBottomLeftButton#  |底部左边动作栏|
+|MultiBarBottomRightButton# |底部右边动作栏|
+|MultiBarRightButton#       |右侧右边动作栏|
+|MultiBarLeftButton#        |右侧左边动作栏|
+
+#替换成动作条上第几个按钮。比如MultiBarBottomLeftButton12就是底部左侧动作条第12个按钮（即最后一个）
+
 
 #### 猫：急奔
 
@@ -547,6 +558,17 @@
 适合有一定wow lua基础的朋友，需要编辑两个宏：
 1. 确定目标。仅限非战斗使用。
 这里我放置在右侧右边动作栏6号位置，可以根据实际情况修改。动作条的名称请参见[《考格威尔(Cogwheel's)宏命令完全指南》](https://bbs.nga.cn/read.php?tid=1858624)
+ActionButton#
+主动作栏
+MultiBarBottomLeftButton#
+底部左边动作栏
+MultiBarBottomRightButton#
+底部右边动作栏
+MultiBarRightButton#
+右侧右边动作栏
+MultiBarLeftButton#
+右侧左边动作栏
+
 
 ```lua
 /run local m,s;m=UnitName("target");s=m and " "..m or "getenemy";EditMacro("抢",nil,nil,"/click [mod]ElvUI_Bar4Button6\n/stopmacro [mod]\n/cleartarget\n/tar"..s.."\n/run if GetRaidTargetIndex(\"target\")~=4 then SetRaidTarget(\"target\",4)end")
