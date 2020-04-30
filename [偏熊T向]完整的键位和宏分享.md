@@ -155,10 +155,11 @@
 /cast [form:1]精灵之火（野性）
 ```
 **说明：**
-- 熊形态槌击。同时绑定野火，保证卡cd施放
+- 熊形态槌击。同时绑定野火，保证卡cd施放。进阶的玩家可以不绑定精灵火，以实现更好的多目标管理。
 - 熊形态自动取消拯救祝福
 - 猫形态爪击
-- 按mod装绑/使用「手动惩戒器」。这里`ElvUI_Bar2Button1`是指动作条2按钮1，内容是从背包拖出来的惩戒器按钮，可以自动实现装备、使用、用尽换下一根的操作。
+- 按shift装备/使用「手动惩戒器」。这里`ElvUI_Bar2Button1`是指ElvUI的动作条2按钮1，内容是从背包拖出来的惩戒器按钮，可以自动实现装备、使用、用尽换下一根的操作。
+- 如果是用暴雪默认动作条可以参考[《考格威尔(Cogwheel's)宏命令完全指南》](https://nga.178.com/read.php?tid=1858624)
 
 </details>
 
@@ -173,7 +174,7 @@
 /stand
 /stopcasting
 /cancelform
-/cast [@mouseover,help] [help] [@targettarget,help] [] 愈合
+/cast [@mouseover,help][help][@targettarget,help][]愈合
 ```
 **说明：** 标准的治疗宏，施放顺序为：鼠标指向>友善目标>目标的友善目标>默认（自身）
 
@@ -256,7 +257,7 @@
 </details>
 
 ### Key 6 激活
-<details><summary>包含基础版，密语版，一键高级版</summary>
+<details><summary>包含基础版，高级版，密语字符串</summary>
 <p>
 
 #### 基础版
@@ -272,14 +273,6 @@
 - 以熊的视角为例，看到奶妈没蓝的时候把怪拍晕，然后直接点这个甩出。
 - 这里不做指向是因为激活往往关乎一场战斗的成败，给错目标就很僵硬。
 
-#### 密语版
-```lua
-#showtooltip
-/cancelform
-/cast [mod:alt,@player][]激活
-/run local n,s=UnitName("target"),"给你激活了！暂停施法享受400%回蓝吧！" if n~=UnitName("player") then SendChatMessage(s,"whisper",nil,n) end
-```
-
 #### 高级版
 (推荐有一定宏基础的朋友使用)
 原理跟抢怪宏一样，方便调整快速激活目标。具体就不赘述了，<s>可以翻阅160-183楼的讨论。</s>
@@ -289,13 +282,13 @@
 /p 已设定>> %t <<为[激活]目标
 ```
 
-#### 高级密语版
-超过256字符，需要配合类似MacroToolkit一类的插件使用。
+<details><summary>WA字符串：激活后密语</summary>
+
 ```
-/run local s=UnitName("target") or "";EditMacro("K6",nil,nil,"/click [mod]ElvUI_Bar4Button8\n/stopmacro [mod]\n/cancelform\n/tar [harm][noexists]"..s.."\n/cast [mod:alt,@player][]激活\n/run local s=UnitName(\"target\")if s~=UnitName(\"player\")then SendChatMessage(\"给你激活了！暂停施法享受400%回蓝吧！\",\"whisper\",nil,s)end")
-/p 已设定>> %t <<为[激活]目标
+!Tw1spUrrq4)lRuKYkfS8lEDih8Jzz9kVETCBtU12TNP8mTY4UnZ0JxVriReoWHCbqiar4H4gh4i5ucr8NzTboXFbQQ7z8ycCmYwZ0t1D9(7RAEn(yoBjNfq)XLImtKo5QvgPwLIcmC2nxTyrky4dQIBR8XThQLkCJoEdg7nIZ8164a91k21YvaVDPaVGq73sFTIEBsKHHqcz3bwhNlGwgKLiiNYz1Q82CMsSeY9FaKAMOK4QvXIBWtZYsHP(XAf0lGpNZsxbXXdqf4S9)(J3)8xIg(gmsyWAGIZmv(cJCjeCqCh9Y5cZ2z91HOnYMBfpmbwi3WzSHE97xkMLTWkEANwSXtzt60XJXCbsP3BNhk9cYJC726SeFWg)TPq51ZJdzhLiLN9WzcG5OVhBZNZ96p8Sj9TMwvw7mKaHVrUgg7eEPoa4dERAvPDWEfKOeXFiw5Pc8G6VpN9qaw1cJwFZiQStExOKlDTaSDKAejgBlY6zfwSl7rtDctbSVI5kdePa2lbvOjIpOHtW4sfXGyPqQEdAUfsLmn6nNbDWmHHmaqfJvj6WeinfXd(sxzRPfomcclPgrGmmczg1rQrSwyzqoWPin1I8vHj6Sv2kkUog9OtaBzwSrsYDFJNnridW32GXzGJ0Q7Oj96EKwdB1Vv3Edkop1jTm589DcLpcEDHMco8zjiK1(GZ8IxpP302IKgTZmgTcXhj200vJS0xlaZL4LGdKJMkqoo7pE53E7R(jh772x8P)9V9K9p7t29KVF)x)Q9)6xD7l(LDF230SA17S77(X)8l)HDF(pJNaZYSuJEjv68fXBNrC(TZU)2zFayPeeP6UcSLmfuRRGo1avi6cj)0TxS9c5IcLeQGILB)y0chu)ehp6Kt3oZebkuRzUFmqf0jsyU0Lc39K)Bk8)h2NCVTZo56ijwYtO1kz89C((0CBFbA6d1MCS4doVhosbhwgONMN2TTFuucNxQbLJC2DQDizDSyPXb6oG9TDZnhnDoadkmD7z7x1A8ovB(EC2J0OVODlMkpg2y6ktfZJb74tCKVL)B0(RlgruRwJQiEhbK5Ju)Rh)SDFXtjJOwidDbIiEvKGMKFmKYbzyE996m(SrTU0ddysoY)eg3PZiZEvB4bB6S5JoV7nuYrE2weUwgqK062aowN4URG(x3(SH9zt6PXgobYcCP7of)iW)HhF5c5snY4qGbNTweNbLtxxlsKuH4OBziRgjuHWbtAkyofvq7KEiEX)(EqIXXz1Ru7DRGLU1OUnRtbj)Fo
 ```
 
+</details>
 </p>
 </details>
 
@@ -307,8 +300,8 @@
 #showtooltip
 /dismount
 /cancelform [noform:1/3]
-/cast [mod,form:1]挑战咆哮; [form:1] 低吼
-/cast [form:3,nostealth,combat] 撕碎; [mod,stealth,harm,nodead]突袭; [stealth,harm,nodead]毁灭; [form:3,nocombat] 潜行; [noform:3] 猎豹形态
+/cast [mod,form:1]挑战咆哮; [form:1]低吼
+/cast [form:3,nostealth,combat]撕碎; [mod,stealth,harm,nodead]突袭; [stealth,harm,nodead]毁灭;[form:3,nocombat]潜行;[noform:3]猎豹形态
 ```
 
 **说明**
@@ -327,7 +320,7 @@
 #showtooltip
 /dismount
 /cancelaura 强效拯救祝福
-/cancelform [noform:1]
+/cancelform [noform:1][mod]
 /target [@mouseover, harm, nodead]
 /cast [mod:shift]自由行动药剂;[mod]强效石盾药水
 /cast [form:1, @mouseover, harm, nodead] [form:1] 野性冲锋; [noform:1] 巨熊形态
@@ -339,6 +332,7 @@
 - 混合了鼠标指向，指哪儿冲哪儿。
 - 有朋友可能会觉得冲锋和重击有GCD放不出来的。如果你知道战士的冲锋断筋宏，就不难理解了。关键词：距离。重击0-5码，冲锋8-25码
 - 将重击混编入冲锋中，缺点是图标会只显示冲锋的，因此你可能需要另外做一个重击的CD监视
+- 混编了自动行动和强效石盾
 
 #### 猫
 ##### KE猫
@@ -362,6 +356,7 @@
 ##### KR
 ```lua
 #showtooltip
+/cancelaura 狂暴回复
 /cancelform [noform:1/3]
 /cast [mod,form:1]狂暴回复;[form:1]狂怒;[mod,form:3]畏缩;[form:3]猛虎之怒
 /stopmacro [form:1]
@@ -377,7 +372,8 @@
 | 默认：增加输出/仇恨   | 狂怒     | 猛虎之怒 |
 | mod键：增加生存      | 狂暴回复  | 畏缩    |
 
-这个宏其实可以拆开。因为宏的格子不够，就强行混编了
+- [2020-5-1] 在狂暴回复状态再按一下，可以手动取消`狂暴回复`，以实现更好的细节把控。
+
 </details>
 
 ### Key F 保命技能/跟随+观察
@@ -394,7 +390,7 @@
 ```
 **说明：**
 - 非战斗状态指向友方目标可以进行「跟随」「观察」（看装备、荣誉等）
-- 战斗状态或者按mod键，施放树皮
+- 战斗状态或者目标为敌对时，施放树皮
 
 #### 熊
 ##### KF熊
